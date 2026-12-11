@@ -4,448 +4,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فلينز | عالم الأنمي</title>
+<title>FLINZ | عالم الأنمي</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#090812;color:#fff;line-height:1.9}
-header{text-align:center;padding:28px 12px;background:linear-gradient(135deg,#180b2b,#42165c,#100b20);border-bottom:1px solid #75439a}
-.logo{font-size:34px;color:#e8baff;font-weight:bold}
-header p{color:#d6c1e6}
-nav{position:sticky;top:0;z-index:10;background:#120e1e;padding:12px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #382449}
-nav a{color:#e6c8fa;text-decoration:none}
-.container{max-width:1150px;margin:auto;padding:17px}
-h2{color:#e5b6ff;margin:20px 0 12px}
-input,select{background:#171326;color:#fff;border:1px solid #654184;border-radius:10px;padding:12px;font-size:15px;min-width:0}
-button{background:#9146bd;color:white;border:0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer}
-button:hover{background:#b05bdc}
-.search{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-.search input{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px}
-.card{background:#171323;border:1px solid #382448;border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#b75de7}
-.card img{width:100%;height:210px;object-fit:cover;display:block}
-.card h3{text-align:center;padding:8px;font-size:15px}
-.card p{text-align:center;color:#cbb2dc;font-size:12px;padding:0 5px 9px}
-#status{text-align:center;color:#d5b8e8;padding:20px}
-#details{display:none}
-.back{margin:10px 0 20px}
-.hero{display:flex;gap:18px;align-items:center;background:linear-gradient(130deg,#241333,#100d1a);padding:18px;border-radius:15px;flex-wrap:wrap}
-.hero img{width:145px;height:205px;object-fit:cover;border-radius:10px}
-.hero h1{color:#e9c2ff}
-.hero p{color:#d4c1e3}
-.story-intro{background:#20162d;padding:15px;border-radius:12px;margin:15px 0;color:#e6d6ef}
-.chapter{background:#151120;border:1px solid #3a294b;border-radius:14px;padding:15px;margin:18px 0}
-.chapter h2{margin:0 0 12px}
-.chapter-image{width:100%;max-height:330px;object-fit:cover;border-radius:11px;margin:8px 0 12px}
-.narrator{color:#eee;font-size:16px;white-space:pre-line}
-.dialogue{background:#241a32;border-right:4px solid #b96de2;border-radius:8px;padding:10px 13px;margin:12px 0}
-.dialogue b{color:#e6baff}
-.character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-.character{background:#21182d;border-radius:10px;overflow:hidden;text-align:center}
-.character img{width:100%;height:150px;object-fit:cover}
-.character p{padding:6px;font-size:13px}
-.notice{background:#291d37;padding:12px;border-radius:10px;color:#d8c4e8;margin:12px 0}
-#more{display:block;margin:25px auto}
-footer{text-align:center;padding:25px;color:#a995b8}
-@media(max-width:550px){.hero img{width:110px;height:160px}.chapter-image{max-height:230px}}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#080812;
+color:#fff;
+line-height:1.9;
+}
+header{
+background:linear-gradient(135deg,#17112e,#30104b,#101020);
+padding:28px 15px;
+text-align:center;
+border-bottom:2px solid #a855f7;
+}
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#d8a5ff;
+}
+header p{
+color:#c9b8dd;
+margin-top:5px;
+}
+.container{
+width:92%;
+max-width:950px;
+margin:25px auto;
+}
+.panel{
+background:#141421;
+border:1px solid #302442;
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+}
+h2{
+color:#d8a5ff;
+margin-bottom:12px;
+font-size:22px;
+}
+label{
+display:block;
+margin:13px 0 6px;
+color:#e6d5ff;
+}
+input{
+width:100%;
+padding:14px;
+border-radius:9px;
+border:1px solid #65418a;
+background:#090914;
+color:white;
+font-size:16px;
+outline:none;
+}
+input:focus{
+border-color:#c084fc;
+}
+button{
+border:0;
+border-radius:9px;
+padding:13px 18px;
+background:#8b35c9;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:12px;
+}
+button:hover{
+background:#a64be8;
+}
+button:disabled{
+opacity:.5;
+}
+.full{
+width:100%;
+}
+.result{
+margin-top:20px;
+}
+.anime-card{
+display:flex;
+gap:15px;
+align-items:flex-start;
+background:#0d0d19;
+padding:15px;
+border-radius:12px;
+}
+.anime-card img{
+width:125px;
+border-radius:9px;
+}
+.anime-card h3{
+color:#d8a5ff;
+margin-bottom:8px;
+}
+.anime-card p{
+color:#c7c7d5;
+font-size:14px;
+}
+.status{
+color:#c99aff;
+margin-top:12px;
+}
+.story-box{
+background:#0d0d19;
+border-radius:12px;
+padding:18px;
+margin-top:18px;
+border-right:3px solid #a855f7;
+}
+.story-box h3{
+color:#d8a5ff;
+margin-bottom:10px;
+}
+.story-text{
+white-space:pre-wrap;
+color:#eee;
+}
+.note{
+font-size:13px;
+color:#aaa;
+margin-top:12px;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#8e829f;
+}
+@media(max-width:550px){
+.anime-card{
+flex-direction:column;
+}
+.anime-card img{
+width:100%;
+max-height:260px;
+object-fit:cover;
+}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">林 | فلينز</div>
- <h1>عالم الأنمي</h1>
- <p>حكايات الأنمي والشخصيات والمغامرات باللغة العربية</p>
+<div class="logo">林 | FLINZ</div>
+<h1>عالم الأنمي والقصص</h1>
+<p>اكتب اسم الأنمي والشخصية واكتشف عالم الحكاية</p>
 </header>
 
-<nav>
- <a href="#" onclick="showHome()">الرئيسية</a>
- <a href="#animeList" onclick="showHome()">الأنميات</a>
- <a href="#about">عن الموقع</a>
-</nav>
+<main class="container">
 
-<main class="container" id="home">
- <h2>اكتشف عالم الأنمي</h2>
- <div class="search">
-  <input id="search" placeholder="ابحث باسم الأنمي بالعربي...">
-  <select id="genre">
-   <option value="">كل التصنيفات</option>
-   <option value="Action">أكشن</option>
-   <option value="Adventure">مغامرات</option>
-   <option value="Comedy">كوميديا</option>
-   <option value="Drama">دراما</option>
-   <option value="Fantasy">خيال</option>
-   <option value="Horror">رعب</option>
-   <option value="Mystery">غموض</option>
-   <option value="Romance">رومانسي</option>
-   <option value="Sci-Fi">خيال علمي</option>
-   <option value="Sports">رياضة</option>
-  </select>
-  <button onclick="searchAnime()">بحث</button>
- </div>
+<section class="panel">
+<h2>البحث عن الأنمي</h2>
 
- <h2 id="animeList">قائمة الأنميات</h2>
- <div id="status">جاري تحميل الأنميات...</div>
- <div class="grid" id="animeGrid"></div>
- <button id="more" onclick="loadMore()">عرض المزيد</button>
+<label for="animeName">اكتب اسم الأنمي</label>
+<input id="animeName" placeholder="مثال: ناروتو">
+
+<button class="full" onclick="searchAnime()">ابحث عن الأنمي</button>
+
+<div id="status" class="status"></div>
+<div id="animeResult" class="result"></div>
+</section>
+
+<section class="panel">
+<h2>اختيار الشخصية</h2>
+
+<label for="characterName">اكتب اسم الشخصية</label>
+<input id="characterName" placeholder="مثال: مادارا">
+
+<button class="full" onclick="prepareStory()">ابدأ تجهيز القصة</button>
+
+<p class="note">
+اكتب اسم الأنمي واسم الشخصية أولاً، ثم اضغط على الزر.
+</p>
+</section>
+
+<section id="storySection" class="panel" style="display:none">
+<h2>الحكاية الروائية</h2>
+
+<div id="storyInfo"></div>
+
+<div class="story-box">
+<h3>طريقة كتابة القصة المطلوبة</h3>
+<div class="story-text" id="storyPrompt"></div>
+</div>
+
+<button class="full" onclick="copyStory()">نسخ طلب القصة</button>
+<button class="full" onclick="openChatGPT()">فتح ChatGPT لكتابة القصة</button>
+
+<p class="note">
+بعد فتح ChatGPT، الصق الطلب المنسوخ وأرسله لكتابة القصة.
+</p>
+</section>
+
 </main>
 
-<section class="container" id="details">
- <button class="back" onclick="showHome()">← العودة إلى القائمة</button>
- <div id="detailContent"></div>
-</section>
-
-<section class="container" id="about">
- <h2>عن فلينز</h2>
- <p>فلينز هو عالم لمحبي الأنمي، يجمع معلومات الأعمال والشخصيات والحكايات بأسلوب سردي باللغة العربية.</p>
-</section>
-
-<footer>林 | فلينز • عالم الأنمي</footer>
+<footer>
+FLINZ | عالم الأنمي
+</footer>
 
 <script>
-const API="https://graphql.anilist.co";
-let page=1,loading=false,searchTerm="",genreTerm="";
-let animeList=[];
+let selectedAnime = null;
+let currentPrompt = "";
 
-const animeNames={
-"naruto":"ناروتو",
-"naruto shippuden":"ناروتو شيبودن",
-"one piece":"ون بيس",
-"death note":"مذكرة الموت",
-"demon slayer":"قاتل الشياطين",
-"kimetsu no yaiba":"قاتل الشياطين",
-"attack on titan":"هجوم العمالقة",
-"shingeki no kyojin":"هجوم العمالقة",
-"jujutsu kaisen":"جوجوتسو كايسن",
-"hunter x hunter":"القناص",
-"my hero academia":"أكاديمية بطلي",
-"boku no hero academia":"أكاديمية بطلي",
-"dragon ball":"دراغون بول",
-"dragon ball z":"دراغون بول زد",
-"bleach":"بليتش",
-"tokyo ghoul":"طوكيو غول",
-"fullmetal alchemist":"الخيميائي المعدني الكامل",
-"spy x family":"عائلة الجواسيس",
-"solo leveling":"سولو ليفلينج",
-"black clover":"بلاك كلوفر",
-"chainsaw man":"رجل المنشار",
-"blue lock":"بلو لوك",
-"haikyuu":"هايكيو",
-"vinland saga":"ملحمة فينلاند",
-"mob psycho 100":"موب سايكو 100",
-"frieren":"فرييرن",
-"pokemon":"بوكيمون"
-};
+async function searchAnime(){
 
-const searchNames={
-"ناروتو":"Naruto",
-"ناروتو شيبودن":"Naruto Shippuden",
-"ون بيس":"One Piece",
-"مذكرة الموت":"Death Note",
-"قاتل الشياطين":"Demon Slayer",
-"هجوم العمالقة":"Attack on Titan",
-"جوجوتسو كايسن":"Jujutsu Kaisen",
-"القناص":"Hunter x Hunter",
-"أكاديمية بطلي":"My Hero Academia",
-"دراغون بول":"Dragon Ball",
-"بليتش":"Bleach",
-"طوكيو غول":"Tokyo Ghoul",
-"سولو ليفلينج":"Solo Leveling",
-"بلاك كلوفر":"Black Clover",
-"رجل المنشار":"Chainsaw Man",
-"بلو لوك":"Blue Lock",
-"هايكيو":"Haikyuu"
-};
+const name = document.getElementById("animeName").value.trim();
+const status = document.getElementById("status");
+const result = document.getElementById("animeResult");
 
-const characterNames={
-"Naruto Uzumaki":"ناروتو أوزوماكي",
-"Sasuke Uchiha":"ساسكي أوتشيها",
-"Sakura Haruno":"ساكورا هارونو",
-"Kakashi Hatake":"كاكاشي هاتاكي",
-"Monkey D. Luffy":"مونكي دي لوفي",
-"Roronoa Zoro":"رورونوا زورو",
-"Nami":"نامي",
-"Sanji":"سانجي",
-"Usopp":"أوسوب",
-"Tony Tony Chopper":"توني توني تشوبر",
-"Light Yagami":"لايت ياغامي",
-"L":"إل",
-"Misa Amane":"ميسا أماني",
-"Tanjiro Kamado":"تانجيرو كامادو",
-"Nezuko Kamado":"نيزوكو كامادو",
-"Zenitsu Agatsuma":"زينيتسو أغاتسوما",
-"Inosuke Hashibira":"إينوسكي هاشيبيرا",
-"Eren Yeager":"إيرين ييغر",
-"Mikasa Ackerman":"ميكاسا أكرمان",
-"Armin Arlert":"أرمين أرليرت",
-"Levi Ackerman":"ليفاي أكرمان",
-"Yuji Itadori":"يوجي إيتادوري",
-"Megumi Fushiguro":"ميغومي فوشيغورو",
-"Nobara Kugisaki":"نوبارا كوغيساكي",
-"Satoru Gojo":"ساتورو غوجو",
-"Gon Freecss":"غون فريكس",
-"Killua Zoldyck":"كيلوا زولديك",
-"Kurapika":"كورابيكا",
-"Leorio":"ليوريو",
-"Izuku Midoriya":"إيزوكو ميدوريا",
-"Katsuki Bakugo":"كاتسوكي باكوغو",
-"Shoto Todoroki":"شوتو تودوروكي",
-"All Might":"أول مايت"
-};
-
-const stories={
-"naruto":[
-{title:"بداية الحكاية: الطفل الذي حلم بالاعتراف",text:"في قرية الورق المخفية، عاش طفل اسمه ناروتو أوزوماكي. كان وحيدًا، وكان كثير من أهل القرية يبتعدون عنه دون أن يفهم السبب. حاول أن يلفت انتباههم بالمقالب والضحك، لكنه كان يخفي خلف ابتسامته رغبة كبيرة في أن يعترف به الجميع.\n\nكان يحلم بأن يصبح الهوكاجي، قائد القرية وحاميها. لم يكن الطريق سهلًا، لكنه لم يتوقف عن المحاولة.",dialogue:[["ناروتو","سأصبح الهوكاجي يومًا ما، وسأجعل الجميع يعترفون بي!"],["إيروكا","القوة وحدها لا تصنع النينجا، بل القلب والإصرار أيضًا."]]},
-{title:"الفريق السابع: بداية الصداقة",text:"بعد تخرجه من الأكاديمية، انضم ناروتو إلى فريق جديد مع ساسكي وساكورا، تحت قيادة المعلم كاكاشي. كان الثلاثة مختلفين تمامًا؛ ناروتو مندفع، وساسكي هادئ وغامض، وساكورا تحاول أن تثبت نفسها.\n\nلم يكن كاكاشي يريد منهم تنفيذ الأوامر فقط، بل أراد أن يفهموا معنى الثقة والعمل معًا.",dialogue:[["ناروتو","سأكون أقوى منكم جميعًا!"],["ساسكي","توقف عن الكلام وركز في التدريب."],["كاكاشي","الفريق الذي لا يثق أفراده ببعضهم لا يمكنه النجاح."]]},
-{title:"اختبار الشجاعة والمواجهة الأولى",text:"بدأ الفريق مهماته خارج القرية، وهناك اكتشف أفراده أن العالم أخطر بكثير مما تخيلوا. لم تعد التدريبات مجرد ألعاب، بل أصبحت اختبارات حقيقية للشجاعة والتعاون.\n\nواجهوا خصومًا أقوياء، وتعلم ناروتو أن حماية أصدقائه قد تكون أهم من الفوز بنفسه.",dialogue:[["ساكورا","علينا أن نبقى معًا!"],["ناروتو","لن أترك أي شخص من فريقي خلفي!"],["كاكاشي","الآن بدأتم تفهمون معنى الفريق."]]},
-{title:"ساسكي والماضي المؤلم",text:"كان ساسكي يحمل ألمًا كبيرًا بسبب ما حدث لعائلته، ولذلك أصبح هدفه الحصول على القوة. لم يكن يرى العالم بالطريقة التي يراه بها ناروتو، وكان يعتقد أن طريقه لا يمكن أن يسلكه أحد غيره.\n\nحاول ناروتو فهم صديقه، لكنه اكتشف أن الصداقة وحدها لن تجعل الطريق سهلًا.",dialogue:[["ناروتو","أنت صديقي، ولن أتوقف عن محاولة إعادتك!"],["ساسكي","لا تتدخل في طريقي يا ناروتو."]]},
-{title:"رحلة طويلة نحو الحلم",text:"تتوسع مغامرات ناروتو وتزداد التحديات، ويقابل أصدقاء وخصومًا يغيرون نظرته إلى العالم. ومع كل مواجهة يتعلم شيئًا جديدًا عن القوة والتضحية والوحدة.\n\nومع مرور الوقت، يصبح حلم الهوكاجي أكثر من مجرد رغبة في الشهرة؛ يصبح وعدًا بحماية من يحبهم.",dialogue:[["ناروتو","سأثبت أنني أستطيع تغيير هذا العالم!"],["كاكاشي","لا تنسَ أبدًا لماذا بدأت رحلتك."]]}
-],
-"one piece":[
-{title:"حلم ملك القراصنة",text:"في عالم واسع من البحار والجزر، يعيش فتى اسمه مونكي دي لوفي، يحمل حلمًا كبيرًا بأن يصبح ملك القراصنة. لا يريد أن يكون حاكمًا على الآخرين، بل يريد أن يعيش بحرية كاملة وأن يجد الكنز الأسطوري المعروف باسم ون بيس.\n\nيقرر لوفي الخروج إلى البحر، ويبدأ رحلة ستجمع حوله أشخاصًا يحمل كل منهم حلمًا مختلفًا.",dialogue:[["لوفي","سأصبح ملك القراصنة!"],["أحد البحارة","هذا حلم أكبر من أن يحققه شخص مثلك!"],["لوفي","سنرى ذلك عندما أصل إلى النهاية!"]]},
-{title:"تكوين الطاقم",text:"في طريقه، يلتقي لوفي بأشخاص يملكون مهارات وأحلامًا مختلفة. ينضم زورو، المبارز الذي يريد أن يصبح الأقوى، ونامي التي تحلم برسم خريطة العالم، ثم تتسع المجموعة مع ظهور رفاق جدد.\n\nتتحول السفينة إلى بيت يجمعهم، وتصبح أحلامهم سببًا يدفعهم إلى مواصلة الرحلة.",dialogue:[["زورو","لن أتراجع عن حلمي مهما حدث."],["نامي","لا تتوقع مني أن أقودكم مجانًا!"],["لوفي","طالما نحن معًا، سنصل!"]]},
-{title:"جزر جديدة وأصدقاء جدد",text:"تأخذهم الرحلة إلى جزر لا تشبه بعضها. في كل مكان يواجه الطاقم مشكلة مختلفة، وأحيانًا يجدون أنفسهم أمام أشخاص يحتاجون إلى المساعدة.\n\nيتعلم لوفي أن الحرية ليست مجرد السفر في البحر، بل أن يستطيع الناس اختيار حياتهم دون ظلم.",dialogue:[["لوفي","لا أحب رؤية الناس وهم يفقدون حريتهم."],["زورو","إذن علينا أن نكون مستعدين لما ينتظرنا."]]},
-{title:"أسرار العالم",text:"كلما تقدم الطاقم، اكتشف أن وراء البحار عالمًا مليئًا بالأسرار والتاريخ الغامض والقوى المتنافسة. لم تعد الرحلة مجرد البحث عن كنز، بل أصبحت مرتبطة بمصير أشخاص كثيرين وبأحداث أكبر من الطاقم نفسه.",dialogue:[["نامي","هناك أشياء كثيرة لا نعرفها عن هذا العالم."],["لوفي","سنكتشفها في رحلتنا!"]]}
-],
-"death note":[
-{title:"الدفتر الغامض",text:"كان لايت ياغامي طالبًا متفوقًا، لكنه شعر أن العالم مليء بالجريمة والفساد. في يوم من الأيام عثر على دفتر غريب، واكتشف أن له قدرة خارقة مرتبطة بعالم الشينيغامي.\n\nبدأ لايت يفكر في استخدام الدفتر لتغيير العالم وفق رؤيته الخاصة للعدالة.",dialogue:[["لايت","إذا كان بإمكاني تغيير العالم، فلن أقف مكتوف اليدين."],["ريوك","البشر دائمًا يثيرون فضولي."]]},
-{title:"ظهور المحقق إل",text:"بدأت السلطات تلاحظ سلسلة من الأحداث الغامضة، وظهر محقق شديد الذكاء يُعرف باسم إل. لم يكن يعرف هوية الشخص الذي يقف وراءها، لكنه بدأ يضيق دائرة البحث.\n\nتحولت القصة إلى مواجهة عقلية بين لايت وإل، حيث يحاول كل منهما فهم الآخر والتنبؤ بخطوته القادمة.",dialogue:[["إل","أعتقد أن الشخص الذي أبحث عنه قريب جدًا."],["لايت","من الواضح أن هذا المحقق لن يكون خصمًا سهلًا."]]},
-{title:"لعبة العقول",text:"كلما تقدم التحقيق، ازدادت الشكوك والتعقيدات. أصبح لايت مضطرًا إلى التفكير في كل كلمة وكل تصرف، بينما يحاول إل جمع الأدلة والوصول إلى الحقيقة.\n\nلم تعد المسألة مجرد دفتر غريب، بل أصبحت صراعًا حول السلطة والعدالة وحدود الإنسان.",dialogue:[["إل","الحقيقة لا تختفي إلى الأبد."],["لايت","لن أسمح لأحد بإفساد ما بدأته."]]},
-{title:"نتائج الاختيارات",text:"تتغير علاقات الشخصيات مع استمرار الصراع، وتظهر أطراف جديدة تؤثر في مجرى الأحداث. ومع كل قرار، يقترب الجميع من لحظة لا يمكن فيها التراجع بسهولة.\n\nتطرح الحكاية سؤالًا مهمًا: هل يستطيع شخص واحد أن يقرر مصير العالم دون أن يتحول إلى خطر؟",dialogue:[["لايت","أنا أعرف ما أراه صحيحًا."],["إل","ومن يحدد أن ما تراه صحيح هو العدالة؟"]]}
-],
-"demon slayer":[
-{title:"حياة تانجيرو",text:"في الجبال، عاش تانجيرو كامادو مع أسرته حياة بسيطة. كان يساعد عائلته ويهتم بإخوته، ويعرفه الناس بطيبته وقدرته على فهم مشاعر الآخرين.\n\nلكن حادثة مأساوية قلبت حياته، وأصبح عليه أن يبحث عن طريقة لإنقاذ أخته نيزوكو بعد تغير حالها.",dialogue:[["تانجيرو","لن أتخلى عن أختي، سأبحث عن حل مهما كان الطريق صعبًا."],["نيزوكو","تانجيرو..."]]},
-{title:"طريق صائدي الشياطين",text:"بدأ تانجيرو رحلة التدريب حتى يصبح قادرًا على مواجهة الشياطين. تعلم أن القوة تحتاج إلى صبر وانضباط، وأن حماية الآخرين تتطلب شجاعة كبيرة.\n\nكان يحمل معه ذكرى عائلته، ويواصل السير على أمل أن يجد علاجًا لأخته.",dialogue:[["تانجيرو","سأصبح أقوى حتى أستطيع حماية من أحب."],["معلمه","لا تعتمد على القوة وحدها، تعلم الصبر والتركيز."]]},
-{title:"رفاق الطريق",text:"خلال رحلته، التقى تانجيرو بزينيتسو وإينوسكي. كان زينيتسو كثير الخوف، بينما كان إينوسكي مندفعًا ويحب التحدي. ورغم اختلافهم، أصبحوا فريقًا يساند بعضه بعضًا.",dialogue:[["زينيتسو","لماذا نقع دائمًا في المشاكل؟!"],["إينوسكي","أريد مواجهة خصم أقوى!"],["تانجيرو","اهدآ، علينا أن نعمل معًا."]]},
-{title:"مواجهات تكشف الأسرار",text:"واجه الأصدقاء شياطين أقوياء، واكتشفوا أن لكل خصم ماضيًا مختلفًا. ومع كل مواجهة، فهم تانجيرو أكثر طبيعة العالم الذي يعيش فيه، وأهمية الرحمة حتى في أصعب اللحظات.",dialogue:[["تانجيرو","لن أسمح لك بإيذاء الأبرياء."],["إينوسكي","دع المواجهة لي!"],["زينيتسو","أنا خائف، لكنني لن أهرب من أصدقائي."]]}
-],
-"attack on titan":[
-{title:"الحياة خلف الأسوار",text:"عاش البشر داخل أسوار ضخمة اعتقدوا أنها تحميهم من العمالقة. وكان إيرين ييغر يحلم بالخروج ورؤية العالم الخارجي، بينما كانت ميكاسا وأرمين أقرب أصدقائه.\n\nلكن الهدوء لم يستمر، وظهرت أحداث غيرت حياة السكان إلى الأبد.",dialogue:[["إيرين","لا أريد أن أقضي حياتي محبوسًا خلف هذه الأسوار!"],["أرمين","هناك عالم كامل ينتظرنا في الخارج."],["ميكاسا","المهم أن نبقى معًا."]]},
-{title:"الانضمام إلى الجيش",text:"بعد الكارثة، قرر إيرين أن ينضم إلى الجيش لمواجهة العمالقة. وسارت ميكاسا وأرمين في طريق مليء بالخوف والتحديات.\n\nتعرفوا على رفاق جدد وتعلموا أن مواجهة الخطر تحتاج إلى تعاون وشجاعة.",dialogue:[["إيرين","سأقاتل حتى أعرف الحقيقة!"],["أرمين","علينا التفكير قبل أن نتحرك."],["ميكاسا","سأبقى بجانبكما."]]},
-{title:"أسئلة بلا إجابات",text:"مع استمرار الأحداث، بدأت تظهر أسرار حول العمالقة والأسوار. لم تعد المعركة مجرد محاولة للبقاء على قيد الحياة؛ بل أصبح على الأبطال معرفة تاريخ العالم وما الذي يخفيه.",dialogue:[["أرمين","هناك شيء لا نعرفه عن ماضينا."],["إيرين","إذن علينا أن نصل إلى الحقيقة مهما كانت."]]},
-{title:"معنى الحرية",text:"تتشابك المصالح والذكريات والقرارات الصعبة، ويجد الأصدقاء أنفسهم أمام اختيارات تؤثر في مصير الجميع. وتصبح الحرية سؤالًا أكبر من مجرد الخروج من الأسوار.",dialogue:[["ميكاسا","هل يمكن أن نجد طريقًا لا نخسر فيه كل شيء؟"],["أرمين","أتمنى أن يكون هناك طريق آخر."]]}
-],
-"jujutsu kaisen":[
-{title:"اللقاء مع عالم اللعنات",text:"كان يوجي إيتادوري طالبًا يتمتع بقوة جسدية كبيرة، لكنه لم يكن يعرف الكثير عن عالم اللعنات. تغيرت حياته عندما دخل في مواجهة مع خطر خارق، وأصبح مرتبطًا بقوة مرعبة.\n\nمن هنا بدأ طريقه داخل عالم سحرة الجوجوتسو.",dialogue:[["يوجي","إذا كانت لدي القدرة على إنقاذ الناس، فسأحاول."],["غوجو","إذن عليك أن تتعلم كيف تتحكم في قوتك."]]},
-{title:"مدرسة السحرة",text:"انضم يوجي إلى مدرسة متخصصة في مواجهة اللعنات، وهناك تعرف على ميغومي ونوبارا. لكل واحد منهم شخصية وطريقة مختلفة في القتال، لكنهم تعلموا العمل كفريق.",dialogue:[["نوبارا","لا تظن أنني سأعتمد عليك دائمًا."],["ميغومي","ركزوا في المهمة أولًا."],["يوجي","حسنًا، سننجح معًا!"]]},
-{title:"مواجهات خطيرة",text:"بدأ الطلاب يواجهون لعنات أكثر خطورة، واكتشفوا أن عالمهم مليء بأسرار وصراعات لا يعرفها الناس العاديون. أصبحت كل مهمة اختبارًا لقدرتهم على حماية الآخرين.",dialogue:[["يوجي","لن أسمح للعنات بإيذاء الناس."],["غوجو","تذكر أن الشجاعة تحتاج إلى عقل أيضًا."]]},
-{title:"أسرار القوة",text:"تتضح تدريجيًا طبيعة القوى التي تحكم عالم السحرة، وتظهر شخصيات لها أهداف معقدة. ومع تصاعد الخطر، يصبح على الأصدقاء فهم مسؤولياتهم وحدود قدراتهم.",dialogue:[["ميغومي","علينا أن نفكر في الخطوة القادمة."],["نوبارا","لن أسمح للخوف أن يوقفني."]]}
-],
-"hunter x hunter":[
-{title:"حلم غون",text:"كان غون فريكس يعيش في جزيرة هادئة، لكنه كان يحمل حلمًا كبيرًا: أن يصبح صيادًا مثل والده. أراد أن يفهم لماذا اختار والده هذا الطريق، وأن يكتشف العالم بنفسه.\n\nبدأ رحلته وترك وراءه حياته المعتادة.",dialogue:[["غون","سأصبح صيادًا وسأجد والدي!"],["أحد أصدقائه","هذا الطريق لن يكون سهلًا."]]},
-{title:"اختبار الصيادين",text:"دخل غون اختبارًا صعبًا، وهناك التقى بأشخاص أصبحوا مهمين في حياته، ومنهم كيلوا وكورابيكا وليوريو. لكل واحد منهم هدف خاص، لكن الطريق جمعهم.",dialogue:[["كيلوا","أنت شخص غريب فعلًا يا غون."],["غون","وأنت أيضًا! أعتقد أننا سنصبح أصدقاء."],["كورابيكا","لا تنسوا أن الاختبار جاد."]]},
-{title:"الصداقة والمغامرة",text:"تطورت علاقة غون وكيلوا مع مرور الوقت، وأصبح كل منهما يساعد الآخر في تجاوز التحديات. كما واصل كورابيكا وليوريو السير خلف أهدافهما الخاصة.",dialogue:[["غون","أنا أثق بك يا كيلوا."],["كيلوا","وأنا كذلك، لا تتصرف بتهور فقط!"]]},
-{title:"عالم النين",text:"اكتشف الأصدقاء أن عالم الصيادين أوسع وأكثر تعقيدًا مما تخيلوا. ظهرت قدرات جديدة وخصوم أقوياء، وأصبح عليهم التعلم والتطور باستمرار.",dialogue:[["غون","هناك أشياء كثيرة أريد اكتشافها."],["كيلوا","إذن لنواصل الرحلة معًا."]]}
-],
-"my hero academia":[
-{title:"حلم البطل",text:"في عالم يمتلك معظم الناس فيه قدرات خارقة، ولد إيزوكو ميدوريا دون قدرة خاصة. ورغم ذلك، لم يتخل عن حلمه بأن يصبح بطلًا يساعد الآخرين.\n\nكان يراقب الأبطال ويتعلم منهم، حتى جاءت فرصة غيرت حياته.",dialogue:[["ميدوريا","حتى لو لم أمتلك قوة، سأحاول أن أصبح بطلًا!"],["أول مايت","الشجاعة تبدأ عندما تقرر مساعدة شخص آخر."]]},
-{title:"أكاديمية الأبطال",text:"دخل ميدوريا أكاديمية متخصصة لتدريب الأبطال، وهناك التقى بزملاء يمتلك كل منهم قدرة مختلفة. بدأ التدريب وتعلم أن البطولة ليست مجرد قتال، بل مسؤولية تجاه المجتمع.",dialogue:[["باكوغو","لا أريد أن أكون في المركز الثاني!"],["ميدوريا","سأبذل كل جهدي لأتطور."],["تودوروكي","الأفعال أهم من الكلام."]]},
-{title:"الاختبارات والمواجهات",text:"واجه الطلاب اختبارات صعبة وأعداء يهددون المجتمع. ومع كل تجربة، اكتشف ميدوريا أن القوة وحدها لا تكفي، وأن عليه اتخاذ قرارات صحيحة حتى عندما يكون خائفًا.",dialogue:[["ميدوريا","لن أترك أحدًا يحتاج إلى المساعدة."],["أول مايت","هذا هو قلب البطل الحقيقي."]]},
-{title:"معنى البطولة",text:"تزداد التحديات وتظهر أسرار عن الأبطال والأشرار. ويتعلم الطلاب أن المجتمع يحتاج إلى أشخاص يتحملون المسؤولية، لا أشخاص يبحثون عن الشهرة فقط.",dialogue:[["ميدوريا","أريد أن أصبح بطلًا يمنح الناس الأمل."],["باكوغو","سأصل إلى القمة بطريقتي!"]]}
-]
-};
-
-function normalize(s){return (s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
-function arabicTitle(a){
- let names=[a.title.english,a.title.romaji].filter(Boolean);
- for(let n of names){
-  let k=n.toLowerCase();
-  if(animeNames[k])return animeNames[k];
- }
- return "أنمي جديد";
-}
-function arabicCharacter(name){
- return characterNames[name] || "شخصية من الأنمي";
-}
-function findStory(a){
- let names=[a.title.english,a.title.romaji].filter(Boolean).map(normalize);
- for(let key in stories){
-  if(names.some(n=>n.includes(normalize(key))))return stories[key];
- }
- return null;
-}
-async function api(query,variables){
- let r=await fetch(API,{
-  method:"POST",
-  headers:{"Content-Type":"application/json","Accept":"application/json"},
-  body:JSON.stringify({query,variables})
- });
- if(!r.ok)throw new Error("خطأ في الاتصال");
- let j=await r.json();
- if(j.errors)throw new Error("تعذر تحميل البيانات");
- return j.data;
-}
-const listQuery=`
-query($page:Int,$search:String,$genre:String){
- Page(page:$page,perPage:24){
-  media(type:ANIME,sort:POPULARITY_DESC,search:$search,genre:$genre,isAdult:false){
-   id
-   title{romaji english native}
-   coverImage{large}
-   averageScore
-   episodes
-   format
-   genres
-  }
- }
-}`;
-
-async function fetchList(){
- if(loading)return;
- loading=true;
- document.getElementById("status").textContent="جاري تحميل الأنميات...";
- try{
-  const data=await api(listQuery,{
-   page,
-   search:searchTerm||null,
-   genre:genreTerm||null
-  });
-  let items=data.Page.media;
-  animeList=page===1?items:animeList.concat(items);
-  drawCards(items);
-  document.getElementById("status").textContent=animeList.length?"":"لم يتم العثور على نتائج.";
-  document.getElementById("more").style.display=items.length===24?"block":"none";
- }catch(e){
-  document.getElementById("status").textContent="تعذر التحميل. تأكد من الإنترنت وحاول مرة أخرى.";
- }
- loading=false;
-}
-function drawCards(items){
- let grid=document.getElementById("animeGrid");
- if(page===1)grid.innerHTML="";
- items.forEach(a=>{
-  let card=document.createElement("div");
-  card.className="card";
-  let title=arabicTitle(a);
-  card.innerHTML=`
-   <img src="${a.coverImage.large}" alt="${title}">
-   <h3>${title}</h3>
-   <p>${a.format==="TV"?"مسلسل":a.format==="MOVIE"?"فيلم":"أنمي"} • ${a.episodes||"عدد الحلقات غير معروف"}</p>`;
-  card.onclick=()=>openAnime(a);
-  grid.appendChild(card);
- });
-}
-function searchAnime(){
- let raw=document.getElementById("search").value.trim();
- searchTerm=searchNames[raw]||raw;
- genreTerm=document.getElementById("genre").value;
- page=1;animeList=[];
- fetchList();
-}
-function loadMore(){page++;fetchList()}
-function showHome(){
- document.getElementById("details").style.display="none";
- document.getElementById("home").style.display="block";
- document.getElementById("about").style.display="block";
- window.scrollTo(0,0);
-}
-function openAnime(a){
- document.getElementById("home").style.display="none";
- document.getElementById("about").style.display="none";
- document.getElementById("details").style.display="block";
- window.scrollTo(0,0);
-
- let title=arabicTitle(a);
- let story=findStory(a);
- let content=`
- <div class="hero">
-  <img src="${a.coverImage.large}" alt="${title}">
-  <div>
-   <h1>${title}</h1>
-   <p>التقييم: ${a.averageScore? a.averageScore+" من 100":"غير متوفر"}</p>
-   <p>عدد الحلقات: ${a.episodes||"غير معروف"}</p>
-   <p>النوع: ${a.format==="TV"?"مسلسل":a.format==="MOVIE"?"فيلم":"أنمي"}</p>
-   <p>التصنيفات: ${(a.genres||[]).map(translateGenre).join("، ")}</p>
-  </div>
- </div>`;
-
- if(story){
-  content+=`
-  <div class="story-intro">
-   <h2>حكاية ${title}</h2>
-   <p>استعد لرحلة قصصية يحكيها الراوي، من بداية الحكاية إلى تطور الأحداث والمواجهات.</p>
-   <p>كل فصل يحتوي على سرد وحوار بين الشخصيات.</p>
-  </div>`;
-  story.forEach((chapter,i)=>{
-   content+=`
-   <article class="chapter">
-    <h2>الفصل ${arabicNumber(i+1)}: ${chapter.title}</h2>
-    <div class="narrator"><b>الراوي:</b>
-${chapter.text}</div>
-    <div class="dialogue">
-     ${chapter.dialogue.map(d=>`<p><b>${d[0]}:</b> ${d[1]}</p>`).join("")}
-    </div>
-   </article>`;
-  });
- }else{
-  content+=`
-  <div class="story-intro">
-   <h2>حكاية ${title}</h2>
-   <p>${a.description?stripHTML(a.description):"لا تتوفر حكاية عربية مخصصة لهذا الأنمي حتى الآن."}</p>
-   <p>سيتم إضافة فصول سردية وحوارات عربية لهذا العمل في تحديثات القصص القادمة.</p>
-  </div>`;
- }
-
- content+=`
- <h2>شخصيات ${title}</h2>
- <div class="notice">أسماء الشخصيات المعروفة تظهر بالعربية. بعض الأعمال الجديدة قد تحتاج إلى إضافة ترجمة أسمائها يدويًا.</div>
- <div id="characters" class="character-grid">جاري تحميل الشخصيات...</div>`;
-
- document.getElementById("detailContent").innerHTML=content;
- loadCharacters(a.id);
-}
-function translateGenre(g){
- const m={
- Action:"أكشن",Adventure:"مغامرات",Comedy:"كوميديا",Drama:"دراما",
- Fantasy:"خيال",Horror:"رعب",Mystery:"غموض",Romance:"رومانسي",
- "Sci-Fi":"خيال علمي",Sports:"رياضة",Supernatural:"خوارق",
- Thriller:"تشويق",Music:"موسيقى",SliceOfLife:"حياة يومية"
- };
- return m[g]||"أنواع أخرى";
-}
-function arabicNumber(n){
- const nums=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"];
- return nums[n-1]||String(n);
-}
-function stripHTML(s){
- let d=document.createElement("div");
- d.innerHTML=s;
- return d.textContent||d.innerText||"";
-}
-async function loadCharacters(id){
- const q=`
- query($id:Int){
-  Media(id:$id){
-   characters(perPage:18,sort:ROLE){
-    nodes{
-     name{full}
-     image{large}
-    }
-   }
-  }
- }`;
- try{
-  const data=await api(q,{id});
-  let chars=data.Media.characters.nodes;
-  let el=document.getElementById("characters");
-  if(!el)return;
-  el.innerHTML="";
-  chars.forEach(c=>{
-   let div=document.createElement("div");
-   div.className="character";
-   div.innerHTML=`
-    <img src="${c.image.large}" alt="">
-    <p>${arabicCharacter(c.name.full)}</p>`;
-   el.appendChild(div);
-  });
-  if(!chars.length)el.textContent="لا توجد شخصيات متاحة.";
- }catch(e){
-  let el=document.getElementById("characters");
-  if(el)el.textContent="تعذر تحميل الشخصيات حاليًا.";
- }
+if(!name){
+status.textContent = "اكتب اسم الأنمي أولاً.";
+return;
 }
 
-fetchList();
+status.textContent = "جاري البحث عن الأنمي...";
+result.innerHTML = "";
+
+const query = `
+query ($search: String) {
+Media(search: $search, type: ANIME) {
+id
+title {
+romaji
+english
+native
+}
+coverImage {
+large
+}
+description(asHtml: false)
+episodes
+seasonYear
+genres
+}
+}
+`;
+
+try{
+
+const response = await fetch("https://graphql.anilist.co",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+body:JSON.stringify({
+query:query,
+variables:{search:name}
+})
+});
+
+const data = await response.json();
+const anime = data.data.Media;
+
+if(!anime){
+status.textContent = "لم يتم العثور على الأنمي.";
+return;
+}
+
+selectedAnime = anime;
+
+const title =
+anime.title.english ||
+anime.title.romaji ||
+anime.title.native;
+
+const description = anime.description
+? anime.description.replace(/<[^>]*>/g," ")
+: "لا يوجد وصف متاح.";
+
+result.innerHTML = `
+<div class="anime-card">
+<img src="${anime.coverImage.large}" alt="صورة الأنمي">
+<div>
+<h3>${escapeHTML(title)}</h3>
+<p>${escapeHTML(description)}</p>
+<p>عدد الحلقات: ${anime.episodes || "غير معروف"}</p>
+<p>سنة العرض: ${anime.seasonYear || "غير معروفة"}</p>
+<p>الأنواع: ${(anime.genres || []).map(escapeHTML).join(" - ")}</p>
+</div>
+</div>
+`;
+
+status.textContent = "تم العثور على الأنمي بنجاح.";
+
+}catch(error){
+status.textContent = "تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.";
+}
+}
+
+function prepareStory(){
+
+const character = document.getElementById("characterName").value.trim();
+
+if(!selectedAnime){
+alert("ابحث عن الأنمي أولاً.");
+return;
+}
+
+if(!character){
+alert("اكتب اسم الشخصية أولاً.");
+return;
+}
+
+const title =
+selectedAnime.title.english ||
+selectedAnime.title.romaji ||
+selectedAnime.title.native;
+
+const description = selectedAnime.description
+? selectedAnime.description.replace(/<[^>]*>/g," ")
+: "لا يوجد وصف متاح.";
+
+currentPrompt = `
+أريد كتابة حكاية روائية موسعة باللغة العربية عن الأنمي: ${title}.
+
+الشخصية التي أريد التركيز عليها: ${character}.
+
+وصف الأنمي المتاح:
+${description}
+
+المطلوب:
+1- اكتب بأسلوب الراوي وكأن القارئ يشاهد أحداث الأنمي أمامه.
+2- اجعل القصة مترابطة من بدايتها إلى نهايتها، ولا تجعلها مجرد ملخص.
+3- قسّم الحكاية إلى 10 فصول طويلة، وكل فصل يستهدف حوالي 500 كلمة.
+4- اجعل الانتقال بين الفصول متصلاً، ولا تقفز فوق الأحداث المهمة.
+5- اشرح حياة الشخصية وخلفيتها ودوافعها وعلاقاتها وتطورها.
+6- اكتب حوارات أصلية بين الشخصيات، وضع اسم المتحدث قبل كلامه.
+7- اشرح أسباب المواجهات والحروب ونتائجها وتأثيرها على الشخصيات والعالم.
+8- وضّح الأحداث المهمة والشخصيات التي تؤثر في القصة.
+9- لا تخترع أحداثاً وتقدمها على أنها أحداث أصلية من الأنمي.
+10- لا تنسخ الحوارات الأصلية حرفياً؛ استخدم حوارات جديدة بصياغة روائية.
+11- اجعل السرد متصلاً وغنياً بالتفاصيل، وليس نقاطاً مختصرة.
+12- لا تضع قائمة شخصيات منفصلة بدلاً من القصة.
+13- إذا كانت المعلومات غير مؤكدة، وضّح ذلك ولا تخترع تفاصيل.
+14- اكتب بلغة عربية سهلة وواضحة.
+
+ابدأ بعنوان الأنمي واسم الشخصية، ثم ابدأ الفصل الأول مباشرة.
+`;
+
+document.getElementById("storyInfo").innerHTML =
+"<h3>الأنمي: "+escapeHTML(title)+"</h3>"+
+"<p>الشخصية: "+escapeHTML(character)+"</p>";
+
+document.getElementById("storyPrompt").textContent = currentPrompt;
+
+document.getElementById("storySection").style.display = "block";
+
+document.getElementById("storySection").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+async function copyStory(){
+
+if(!currentPrompt)return;
+
+try{
+await navigator.clipboard.writeText(currentPrompt);
+alert("تم نسخ طلب القصة. افتح ChatGPT والصقه.");
+}catch(error){
+const area = document.createElement("textarea");
+area.value = currentPrompt;
+document.body.appendChild(area);
+area.select();
+document.execCommand("copy");
+area.remove();
+alert("تم نسخ طلب القصة.");
+}
+}
+
+function openChatGPT(){
+if(!currentPrompt){
+alert("جهّز القصة أولاً.");
+return;
+}
+window.open("https://chatgpt.com/","_blank");
+}
+
+function escapeHTML(value){
+return String(value || "").replace(/[&<>"']/g,function(char){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char];
+});
+}
 </script>
+
 </body>
 </html>
