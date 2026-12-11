@@ -4,98 +4,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLINZ | عالم الأنمي</title>
+<title>FLINZ | Anime Universe</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Tahoma,Arial,sans-serif;
-background:#090914;
-color:white;
-line-height:1.8;
-}
-header{
-padding:20px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#111120;
-border-bottom:1px solid #39304e;
-position:sticky;top:0;z-index:10;
-}
-.logo{
-font-size:30px;font-weight:bold;
-background:linear-gradient(90deg,#ff3cac,#784bff,#00d4ff,#43e97b);
-background-clip:text;color:transparent;
-}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
+:root{--bg:#090914;--panel:#171727;--purple:#a13cff;--pink:#ed38b9}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:white;line-height:1.8}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#111120;border-bottom:1px solid #39304e;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:bold;background:linear-gradient(90deg,#ff3cac,#784bff,#00d4ff);background-clip:text;color:transparent}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
 nav a:hover{color:#ff55cf}
-.hero{
-padding:75px 7%;
-text-align:center;
-background:radial-gradient(ellipse at top,#542477 0%,#17132c 45%,#090914 85%);
-}
-.hero h1{font-size:clamp(32px,7vw, sixty);}
+.hero{padding:75px 6%;text-align:center;background:radial-gradient(ellipse at top,#542477 0%,#17132c 45%,#090914 85%)}
 .hero h1{font-size:clamp(34px,7vw,65px)}
-.gradient{
-background:linear-gradient(90deg,#ff3cac,#784bff,#00d4ff);
-background-clip:text;color:transparent;
-}
-.hero p{color:#c6bfd8;margin:15px auto;max-width:600px}
-.btn{
-display:inline-block;margin-top:18px;padding:12px 28px;
-background:linear-gradient(90deg,#a13cff,#ed38b9);
-color:white;text-decoration:none;border-radius:30px;
-font-weight:bold;
-}
-section{padding:45px 6%}
-.section-title{font-size:26px;margin-bottom:22px}
+.gradient{background:linear-gradient(90deg,#ff3cac,#784bff,#00d4ff);background-clip:text;color:transparent}
+.hero p{color:#c6bfd8;margin:15px auto;max-width:650px}
+.btn,.action{display:inline-block;margin-top:18px;padding:11px 25px;background:linear-gradient(90deg,var(--purple),var(--pink));color:white;text-decoration:none;border:0;border-radius:25px;font-weight:bold;cursor:pointer}
+section{padding:42px 5%}
+.section-title{font-size:25px;margin-bottom:20px}
 .section-title span{color:#e65bff}
-.search{
-width:100%;padding:14px;border-radius:12px;
-border:1px solid #51406d;background:#171727;
-color:white;font-size:16px;margin-bottom:25px;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:17px;
-}
-.card{
-background:#171727;border:1px solid #302844;
-border-radius:15px;overflow:hidden;
-transition:.25s;
-}
-.card:hover{transform:translateY(-6px);border-color:#cf55ff}
-.poster{
-height:145px;display:flex;
-align-items:center;justify-content:center;
-font-size:55px;
-background:linear-gradient(135deg,#542477,#172d61,#a52b79);
-}
-.poster.two{background:linear-gradient(135deg,#e34b39,#571d68,#141c43)}
-.poster.three{background:linear-gradient(135deg,#087c85,#24306e,#6b267b)}
-.poster.four{background:linear-gradient(135deg,#e78b26,#a52b55,#331b68)}
-.card-content{padding:13px}
-.card h3{font-size:17px}
+.controls{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-bottom:22px}
+.search,.filter{width:100%;padding:13px;border-radius:11px;border:1px solid #51406d;background:#171727;color:white;font-size:15px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid #302844;border-radius:14px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#cf55ff}
+.cover{width:100%;height:220px;object-fit:cover;display:block;background:#28203b}
+.card-content{padding:11px}
+.card h3{font-size:14px;line-height:1.7}
 .card p{font-size:12px;color:#aaa;margin-top:5px}
-.tag{
-display:inline-block;margin-top:10px;
-font-size:11px;padding:3px 9px;
-border-radius:20px;background:#542477;color:#fff;
-}
-.news{
-background:linear-gradient(120deg,#21143d,#15172b);
-padding:20px;border-radius:14px;
-border-right:4px solid #d34cff;margin-bottom:13px;
-}
+.score{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:15px;background:#542477;font-size:11px}
+.status{text-align:center;padding:25px;color:#cbb9df}
+.pagination{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:25px;flex-wrap:wrap}
+.pagination button{padding:10px 22px;border:0;border-radius:20px;background:#7135ad;color:white;font-weight:bold;cursor:pointer}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+.news{background:linear-gradient(120deg,#21143d,#15172b);padding:20px;border-radius:14px;border-right:4px solid #d34cff;margin-bottom:13px}
 .news p{color:#bbb;font-size:13px}
-footer{
-text-align:center;padding:30px;
-background:#111120;color:#aaa;
-border-top:1px solid #39304e;
-}
+footer{text-align:center;padding:30px;background:#111120;color:#aaa;border-top:1px solid #39304e}
 footer strong{color:#e66aff}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.controls{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:200px}}
 </style>
 </head>
 <body>
@@ -104,8 +49,7 @@ footer strong{color:#e66aff}
 <div class="logo">FLINZ 林</div>
 <nav>
 <a href="#home">الرئيسية</a>
-<a href="#anime">الأنمي</a>
-<a href="#characters">الشخصيات</a>
+<a href="#anime">مكتبة الأنمي</a>
 <a href="#news">الأخبار</a>
 <a href="#about">من نحن</a>
 </nav>
@@ -113,52 +57,54 @@ footer strong{color:#e66aff}
 
 <div class="hero" id="home">
 <h1>مرحباً بك في <span class="gradient">FLINZ</span></h1>
-<p>اكتشف عالم الأنمي، تعرف على الشخصيات الأسطورية، وتابع أخبار عالمك المفضل في مكان واحد.</p>
-<a href="#anime" class="btn">اكتشف عالم الأنمي</a>
+<p>اكتشف عوالم الأنمي، وتعرّف على أشهر الأعمال والشخصيات، وابحث عن أنميك المفضل في مكان واحد.</p>
+<a href="#anime" class="btn">اكتشف مكتبة الأنمي</a>
 </div>
 
 <section id="anime">
 <h2 class="section-title">🌈 مكتبة <span>الأنمي</span></h2>
-<input class="search" id="search" placeholder="ابحث عن أنمي أو شخصية...">
-<div class="grid" id="animeGrid">
-<div class="card" data-name="ناروتو ناروتو شيبودن">
-<div class="poster">🍥</div>
-<div class="card-content"><h3>ناروتو</h3><p>مغامرة • أكشن</p><span class="tag">أنمي مشهور</span></div>
+<div class="controls">
+<input class="search" id="search" placeholder="ابحث باسم الأنمي...">
+<select class="filter" id="genre">
+<option value="">كل التصنيفات</option>
+<option value="Action">أكشن</option>
+<option value="Adventure">مغامرة</option>
+<option value="Comedy">كوميدي</option>
+<option value="Drama">دراما</option>
+<option value="Fantasy">فانتازيا</option>
+<option value="Horror">رعب</option>
+<option value="Romance">رومانسي</option>
+<option value="Sports">رياضة</option>
+<option value="Sci-Fi">خيال علمي</option>
+<option value="Mystery">غموض</option>
+</select>
 </div>
-<div class="card" data-name="ون بيس لوفي">
-<div class="poster two">🏴‍☠️</div>
-<div class="card-content"><h3>ون بيس</h3><p>مغامرة • خيال</p><span class="tag">مغامرات</span></div>
-</div>
-<div class="card" data-name="هجوم العمالقة">
-<div class="poster three">⚔️</div>
-<div class="card-content"><h3>هجوم العمالقة</h3><p>أكشن • دراما</p><span class="tag">خيال</span></div>
-</div>
-<div class="card" data-name="قاتل الشياطين">
-<div class="poster four">🔥</div>
-<div class="card-content"><h3>قاتل الشياطين</h3><p>أكشن • فانتازيا</p><span class="tag">مغامرة</span></div>
-</div>
-</div>
-</section>
 
-<section id="characters">
-<h2 class="section-title">⭐ شخصيات <span>أسطورية</span></h2>
-<div class="grid">
-<div class="card"><div class="poster two">🍃</div><div class="card-content"><h3>ناروتو أوزوماكي</h3><p>شخصية من ناروتو</p></div></div>
-<div class="card"><div class="poster three">👒</div><div class="card-content"><h3>مونكي دي لوفي</h3><p>شخصية من ون بيس</p></div></div>
-<div class="card"><div class="poster">🗡️</div><div class="card-content"><h3>تانجيرو</h3><p>شخصية من قاتل الشياطين</p></div></div>
-<div class="card"><div class="poster four">👁️</div><div class="card-content"><h3>مادارا</h3><p>شخصية من ناروتو</p></div></div>
+<div class="status" id="status">جاري تحميل الأنمي...</div>
+<div class="grid" id="animeGrid"></div>
+
+<div class="pagination">
+<button id="prev" disabled>السابق</button>
+<span id="pageNumber">صفحة 1</span>
+<button id="next" disabled>التالي</button>
 </div>
 </section>
 
 <section id="news">
-<h2 class="section-title">📰 أخبار <span>الأنمي</span></h2>
-<div class="news"><h3>مرحباً بك في FLINZ</h3><p>تابع هنا أحدث أخبار وإعلانات الأنمي. سيتم إضافة الأخبار الجديدة عند تحديث الموقع.</p></div>
-<div class="news"><h3>عالم الشخصيات</h3><p>اكتشف معلومات وشخصياتك المفضلة من مختلف عوالم الأنمي.</p></div>
+<h2 class="section-title">📰 أخبار <span>FLINZ</span></h2>
+<div class="news">
+<h3>مرحباً بك في عالم FLINZ</h3>
+<p>هنا تجد مكتبة أنمي متجددة ومعلومات عن الأعمال المختلفة.</p>
+</div>
+<div class="news">
+<h3>اكتشف عالمك المفضل</h3>
+<p>استخدم البحث والتصنيفات للوصول إلى الأنمي الذي تريد التعرف عليه.</p>
+</div>
 </section>
 
 <section id="about">
 <h2 class="section-title">💜 عن <span>FLINZ</span></h2>
-<p>FLINZ منصة لعشاق الأنمي، تجمع المعلومات والشخصيات والأخبار والتصنيفات في مكان واحد.</p>
+<p>FLINZ منصة لعشاق الأنمي، تجمع معلومات الأعمال وصورها وتصنيفاتها في مكان واحد.</p>
 </section>
 
 <footer>
@@ -168,13 +114,160 @@ footer strong{color:#e66aff}
 </footer>
 
 <script>
-const search=document.getElementById("search");
-search.addEventListener("input",function(){
-const value=this.value.trim().toLowerCase();
-document.querySelectorAll("#animeGrid .card").forEach(card=>{
-card.style.display=card.dataset.name.toLowerCase().includes(value)?"block":"none";
+const API = "https://graphql.anilist.co";
+
+const query = `
+query ($page:Int,$search:String,$genre:[String]) {
+  Page(page:$page,perPage:24) {
+    pageInfo { hasNextPage }
+    media(
+      type:ANIME,
+      isAdult:false,
+      sort:POPULARITY_DESC,
+      search:$search,
+      genre_in:$genre
+    ) {
+      id
+      title { romaji english native }
+      coverImage { large }
+      genres
+      averageScore
+      episodes
+      seasonYear
+    }
+  }
+}`;
+
+let page = 1;
+let hasNext = false;
+let timer;
+
+const searchInput = document.getElementById("search");
+const genreInput = document.getElementById("genre");
+const grid = document.getElementById("animeGrid");
+const statusBox = document.getElementById("status");
+const prevButton = document.getElementById("prev");
+const nextButton = document.getElementById("next");
+const pageNumber = document.getElementById("pageNumber");
+
+function getTitle(anime) {
+  return anime.title.english || anime.title.romaji || anime.title.native || "بدون اسم";
+}
+
+function makeCard(anime) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const image = document.createElement("img");
+  image.className = "cover";
+  image.src = anime.coverImage.large;
+  image.alt = getTitle(anime);
+  image.loading = "lazy";
+
+  const content = document.createElement("div");
+  content.className = "card-content";
+
+  const title = document.createElement("h3");
+  title.textContent = getTitle(anime);
+
+  const details = document.createElement("p");
+  details.textContent =
+    "السنة: " + (anime.seasonYear || "غير محدد") +
+    " • الحلقات: " + (anime.episodes || "غير محدد");
+
+  const genres = document.createElement("p");
+  genres.textContent = anime.genres.slice(0,3).join(" • ");
+
+  content.append(title, details, genres);
+
+  if (anime.averageScore) {
+    const score = document.createElement("span");
+    score.className = "score";
+    score.textContent = "⭐ " + anime.averageScore + "%";
+    content.appendChild(score);
+  }
+
+  card.append(image, content);
+  return card;
+}
+
+async function loadAnime() {
+  statusBox.style.display = "block";
+  statusBox.textContent = "جاري تحميل الأنمي...";
+  grid.innerHTML = "";
+  prevButton.disabled = true;
+  nextButton.disabled = true;
+
+  const search = searchInput.value.trim();
+  const genre = genreInput.value;
+
+  const variables = {
+    page: page,
+    search: search || null,
+    genre: genre ? [genre] : null
+  };
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({query, variables})
+    });
+
+    if (!response.ok) throw new Error("تعذر الاتصال بمكتبة الأنمي");
+
+    const result = await response.json();
+    if (result.errors) throw new Error("حدث خطأ أثناء تحميل البيانات");
+
+    const data = result.data.Page;
+    hasNext = data.pageInfo.hasNextPage;
+
+    if (!data.media.length) {
+      statusBox.textContent = "لم يتم العثور على أنمي. جرّب كلمة بحث أخرى.";
+    } else {
+      statusBox.style.display = "none";
+      data.media.forEach(anime => grid.appendChild(makeCard(anime)));
+    }
+
+    pageNumber.textContent = "صفحة " + page;
+    prevButton.disabled = page === 1;
+    nextButton.disabled = !hasNext;
+
+  } catch (error) {
+    statusBox.textContent = "تعذر تحميل الأنمي. تأكد من اتصال الإنترنت وحاول مرة أخرى.";
+  }
+}
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    page = 1;
+    loadAnime();
+  }, 600);
 });
+
+genreInput.addEventListener("change", () => {
+  page = 1;
+  loadAnime();
 });
+
+prevButton.addEventListener("click", () => {
+  if (page > 1) {
+    page--;
+    loadAnime();
+    document.getElementById("anime").scrollIntoView();
+  }
+});
+
+nextButton.addEventListener("click", () => {
+  if (hasNext) {
+    page++;
+    loadAnime();
+    document.getElementById("anime").scrollIntoView();
+  }
+});
+
+loadAnime();
 </script>
 
 </body>
