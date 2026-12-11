@@ -4,695 +4,677 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090914">
-<title>FLINZ 林 | Anime Universe</title>
-
+<title>FLINZ | عالم الأنمي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
---bg:#090914;
---panel:#171727;
---purple:#a13cff;
---pink:#ed38b9;
---border:#39304e;
+  --bg:#090914;--panel:#151528;--panel2:#1d1b35;
+  --pink:#ff4fa3;--purple:#8d65ff;--text:#f7f3ff;
+  --muted:#b8b2ca;--line:#302b49;
 }
 body{
-font-family:Tahoma,Arial,sans-serif;
-background:var(--bg);
-color:white;
-line-height:1.8;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.8;
 }
-button,input,select{font:inherit}
 header{
-padding:15px 5%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:15px;
-flex-wrap:wrap;
-background:#111120;
-border-bottom:1px solid var(--border);
-position:sticky;
-top:0;
-z-index:20;
+  padding:24px 6%;text-align:center;
+  background:linear-gradient(135deg,#211044,#42134a,#101027);
+  border-bottom:1px solid var(--line);
 }
-.logo{
-font-size:28px;
-font-weight:bold;
-background:linear-gradient(90deg,#ff3cac,#784bff,#00d4ff);
-background-clip:text;
-color:transparent;
+.logo{font-size:34px;font-weight:bold;color:#fff}
+.logo span{color:var(--pink)}
+header p{color:#d7cde9;margin-top:5px}
+nav{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:14px;background:#100f20;position:sticky;top:0;z-index:10;
+  border-bottom:1px solid var(--line)
 }
-nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{
-color:#ddd;
-text-decoration:none;
-font-size:13px;
+  color:white;text-decoration:none;padding:7px 15px;
+  border-radius:20px;background:#211d38
 }
-nav a:hover{color:#ff55cf}
-.hero{
-padding:75px 6%;
-text-align:center;
-background:radial-gradient(ellipse at top,#542477 0%,#17132c 45%,#090914 85%);
-}
-.hero h1{font-size:clamp(34px,7vw,65px)}
-.gradient{
-background:linear-gradient(90deg,#ff3cac,#784bff,#00d4ff);
-background-clip:text;
-color:transparent;
-}
-.hero p{
-color:#c6bfd8;
-margin:15px auto;
-max-width:650px;
-}
-.btn{
-display:inline-block;
-margin-top:18px;
-padding:11px 25px;
-background:linear-gradient(90deg,var(--purple),var(--pink));
-color:white;
-text-decoration:none;
-border:0;
-border-radius:25px;
-font-weight:bold;
-cursor:pointer;
-}
-section{padding:42px 5%}
-.section-title{
-font-size:25px;
-margin-bottom:20px;
-}
-.section-title span{color:#e65bff}
+nav a:hover{background:var(--purple)}
+.container{width:92%;max-width:1200px;margin:25px auto}
+.section-title{font-size:23px;margin-bottom:16px}
+.section-title span{color:var(--pink)}
 .controls{
-display:grid;
-grid-template-columns:1fr 190px;
-gap:12px;
-margin-bottom:22px;
+  display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:20px
 }
-.search,.filter{
-width:100%;
-padding:13px;
-border-radius:11px;
-border:1px solid #51406d;
-background:#171727;
-color:white;
-font-size:15px;
-outline:none;
+input,select{
+  width:100%;padding:13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel);
+  color:white;font-size:15px;outline:none
 }
+input:focus,select:focus{border-color:var(--pink)}
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-gap:17px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+  gap:17px
 }
-.card{
-background:var(--panel);
-border:1px solid #302844;
-border-radius:14px;
-overflow:hidden;
-transition:.25s;
-cursor:pointer;
+.anime-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;overflow:hidden;cursor:pointer;
+  transition:.2s
 }
-.card:hover{
-transform:translateY(-5px);
-border-color:#cf55ff;
+.anime-card:hover{transform:translateY(-5px);border-color:var(--pink)}
+.anime-card img{width:100%;height:235px;object-fit:cover;display:block}
+.anime-info{padding:11px}
+.anime-info h3{font-size:15px;line-height:1.6}
+.anime-info p{font-size:12px;color:var(--muted);margin-top:5px}
+.score{color:#ffd36a!important}
+button{
+  border:0;border-radius:10px;padding:10px 17px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:white;font-size:14px;cursor:pointer;font-weight:bold
 }
-.cover{
-width:100%;
-height:220px;
-object-fit:cover;
-display:block;
-background:#28203b;
-}
-.card-content{padding:11px}
-.card h3{font-size:14px;line-height:1.7}
-.card p{font-size:12px;color:#aaa;margin-top:5px}
-.score{
-display:inline-block;
-margin-top:8px;
-padding:2px 9px;
-border-radius:15px;
-background:#542477;
-font-size:11px;
-}
-.status{
-text-align:center;
-padding:25px;
-color:#cbb9df;
-}
+button:disabled{opacity:.4;cursor:not-allowed}
 .pagination{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:15px;
-margin-top:25px;
-flex-wrap:wrap;
+  display:flex;justify-content:center;gap:12px;
+  align-items:center;margin:25px 0
 }
-.pagination button{
-padding:10px 22px;
-border:0;
-border-radius:20px;
-background:#7135ad;
-color:white;
-font-weight:bold;
-cursor:pointer;
+#pageNumber{color:var(--muted)}
+#details{display:none}
+.back{
+  margin-bottom:18px;background:#292342
 }
-.pagination button:disabled{
-opacity:.35;
-cursor:not-allowed;
+.detail-hero{
+  position:relative;overflow:hidden;border-radius:18px;
+  background:var(--panel);border:1px solid var(--line);
+  margin-bottom:20px
 }
-.news{
-background:linear-gradient(120deg,#21143d,#15172b);
-padding:20px;
-border-radius:14px;
-border-right:4px solid #d34cff;
-margin-bottom:13px;
+.banner{
+  width:100%;height:230px;object-fit:cover;display:block;
+  opacity:.75
 }
-.news p{color:#bbb;font-size:13px}
-footer{
-text-align:center;
-padding:30px;
-background:#111120;
-color:#aaa;
-border-top:1px solid var(--border);
+.hero-content{
+  display:flex;gap:20px;padding:20px;align-items:flex-start;
+  flex-wrap:wrap
 }
-footer strong{color:#e66aff}
-
-/* صفحة تفاصيل الأنمي */
-#detailsPage{
-display:none;
-min-height:80vh;
-padding:25px 5% 50px;
+.poster{
+  width:155px;height:220px;object-fit:cover;
+  border-radius:12px;border:2px solid #ffffff30
 }
-.back-button{
-padding:10px 22px;
-background:#542477;
-color:white;
-border:0;
-border-radius:22px;
-cursor:pointer;
-margin-bottom:20px;
+.hero-text{flex:1;min-width:220px}
+.hero-text h1{font-size:26px;margin-bottom:8px}
+.hero-text p{color:var(--muted);font-size:14px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{
+  background:#292342;color:#e7dfff;padding:5px 10px;
+  border-radius:20px;font-size:12px
 }
-.details-banner{
-width:100%;
-max-height:240px;
-object-fit:cover;
-border-radius:15px;
-margin-bottom:20px;
+.detail-section{
+  background:var(--panel);border:1px solid var(--line);
+  padding:20px;border-radius:16px;margin:18px 0
 }
-.detail-top{
-display:flex;
-gap:22px;
-align-items:flex-start;
-background:#151525;
-border:1px solid #39304e;
-border-radius:17px;
-padding:20px;
+.detail-section h2{font-size:21px;margin-bottom:12px}
+.detail-section h2 span{color:var(--pink)}
+.story-intro{color:#e4ddef;white-space:pre-line}
+.story-chapter{
+  display:grid;grid-template-columns:180px 1fr;gap:17px;
+  align-items:center;padding:15px 0;border-top:1px solid var(--line)
 }
-.detail-poster{
-width:180px;
-max-width:35%;
-border-radius:12px;
+.story-chapter img{
+  width:100%;height:125px;object-fit:cover;border-radius:12px
 }
-.detail-info{flex:1}
-.detail-info h2{
-color:#e7a1ff;
-font-size:25px;
-margin-bottom:8px;
-}
-.detail-info p{
-color:#ccc;
-font-size:14px;
-margin:6px 0;
-}
-.detail-heading{
-font-size:21px;
-color:#e77aff;
-margin:25px 0 12px;
-}
-.story{
-color:#ddd;
-white-space:pre-line;
-font-size:14px;
-}
+.story-chapter h3{color:#ff8bc2;margin-bottom:6px}
+.story-chapter p{color:#ddd5eb;font-size:14px}
 .characters{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(115px,1fr));
-gap:12px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+  gap:14px
 }
 .character{
-background:#202035;
-border-radius:12px;
-overflow:hidden;
-text-align:center;
-padding-bottom:8px;
+  background:var(--panel2);border-radius:12px;
+  overflow:hidden;text-align:center;border:1px solid var(--line)
 }
-.character img{
-width:100%;
-height:145px;
-object-fit:cover;
+.character img{width:100%;height:155px;object-fit:cover;display:block}
+.character p{padding:8px;font-size:13px}
+.character small{color:var(--muted);display:block}
+.notice{
+  padding:13px;background:#211d38;border-right:3px solid var(--pink);
+  border-radius:9px;color:#ddd5eb;font-size:13px;margin-top:12px
 }
-.character strong{
-display:block;
-font-size:12px;
-padding:5px;
+.loading,.empty{text-align:center;padding:35px;color:var(--muted)}
+footer{
+  text-align:center;padding:25px;color:var(--muted);
+  border-top:1px solid var(--line);margin-top:35px
 }
-.character small{
-color:#c5a2e5;
-font-size:10px;
-}
-.trailer{
-width:100%;
-aspect-ratio:16/9;
-border:0;
-border-radius:12px;
-background:#08080e;
-}
-.trailer-link{
-display:inline-block;
-color:#e7a1ff;
-margin-top:12px;
-}
-.empty{
-padding:20px;
-color:#bbb;
-text-align:center;
-}
-
+.hidden{display:none!important}
 @media(max-width:600px){
-header{justify-content:center}
-nav{justify-content:center}
-.controls{grid-template-columns:1fr}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cover{height:200px}
-.detail-top{flex-direction:column;align-items:center}
-.detail-poster{width:160px;max-width:70%}
-.detail-info{width:100%}
+  .controls{grid-template-columns:1fr}
+  .story-chapter{grid-template-columns:1fr}
+  .story-chapter img{height:180px}
+  .hero-content{padding:13px}
+  .poster{width:115px;height:165px}
+  .hero-text h1{font-size:21px}
+  .banner{height:150px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">FLINZ 林</div>
-<nav>
-<a href="#home" onclick="showHome()">الرئيسية</a>
-<a href="#anime" onclick="showHome()">مكتبة الأنمي</a>
-<a href="#news" onclick="showHome()">الأخبار</a>
-<a href="#about" onclick="showHome()">من نحن</a>
-</nav>
+  <div class="logo">林 | <span>FLINZ</span></div>
+  <h2>عالم الأنمي</h2>
+  <p>اكتشف الأنميات والشخصيات والقصص باللغة العربية</p>
 </header>
 
-<main id="homePage">
+<nav>
+  <a href="#" onclick="showHome();return false">الرئيسية</a>
+  <a href="#animeList" onclick="showHome()">الأنميات</a>
+</nav>
 
-<div class="hero" id="home">
-<h1>مرحباً بك في <span class="gradient">FLINZ</span></h1>
-<p>اكتشف عوالم الأنمي، وتعرف على القصص والشخصيات والإعلانات الرسمية في مكان واحد.</p>
-<a href="#anime" class="btn">اكتشف مكتبة الأنمي</a>
-</div>
+<main class="container">
 
-<section id="anime">
-<h2 class="section-title">🌈 مكتبة <span>الأنمي</span></h2>
+<section id="home">
+  <h2 class="section-title">اكتشف <span>الأنمي</span></h2>
 
-<div class="controls">
-<input class="search" id="search" placeholder="ابحث باسم الأنمي...">
-<select class="filter" id="genre">
-<option value="">كل التصنيفات</option>
-<option value="Action">أكشن</option>
-<option value="Adventure">مغامرة</option>
-<option value="Comedy">كوميدي</option>
-<option value="Drama">دراما</option>
-<option value="Fantasy">فانتازيا</option>
-<option value="Horror">رعب</option>
-<option value="Romance">رومانسي</option>
-<option value="Sports">رياضة</option>
-<option value="Sci-Fi">خيال علمي</option>
-<option value="Mystery">غموض</option>
-</select>
-</div>
+  <div class="controls">
+    <input id="searchInput" type="search" placeholder="ابحث عن اسم الأنمي..." oninput="searchAnime()">
+    <select id="genreSelect" onchange="loadAnime(true)">
+      <option value="">كل التصنيفات</option>
+      <option value="Action">أكشن</option>
+      <option value="Adventure">مغامرة</option>
+      <option value="Comedy">كوميدي</option>
+      <option value="Drama">دراما</option>
+      <option value="Fantasy">خيال</option>
+      <option value="Romance">رومانسي</option>
+      <option value="Horror">رعب</option>
+      <option value="Mystery">غموض</option>
+      <option value="Sci-Fi">خيال علمي</option>
+      <option value="Sports">رياضة</option>
+    </select>
+  </div>
 
-<div class="status" id="status">جاري تحميل الأنمي...</div>
-<div class="grid" id="animeGrid"></div>
+  <div id="animeList" class="grid"></div>
+  <div id="loading" class="loading">جاري تحميل الأنميات...</div>
 
-<div class="pagination">
-<button id="prev" disabled>السابق</button>
-<span id="pageNumber">صفحة 1</span>
-<button id="next" disabled>التالي</button>
-</div>
+  <div class="pagination">
+    <button id="prevBtn" onclick="changePage(-1)" disabled>السابق</button>
+    <span id="pageNumber">صفحة 1</span>
+    <button id="nextBtn" onclick="changePage(1)">التالي</button>
+  </div>
 </section>
 
-<section id="news">
-<h2 class="section-title">📰 أخبار <span>FLINZ</span></h2>
-<div class="news">
-<h3>مرحباً بك في عالم FLINZ</h3>
-<p>اكتشف أحدث الأعمال والقصص والشخصيات.</p>
-</div>
-<div class="news">
-<h3>إعلانات وتريلرات</h3>
-<p>شاهد الإعلانات الدعائية الرسمية المتاحة للأعمال المختلفة.</p>
-</div>
-</section>
-
-<section id="about">
-<h2 class="section-title">💜 عن <span>FLINZ</span></h2>
-<p>FLINZ منصة لعشاق الأنمي، تجمع معلومات الأعمال وصورها وقصصها وشخصياتها وإعلاناتها.</p>
+<section id="details">
+  <button class="back" onclick="showHome()">→ الرجوع للأنميات</button>
+  <div id="detailContent"></div>
 </section>
 
 </main>
 
-<!-- صفحة التفاصيل -->
-<section id="detailsPage">
-<button class="back-button" id="backButton">← الرجوع إلى مكتبة الأنمي</button>
-<div id="detailsContent">
-<div class="status">جاري تحميل التفاصيل...</div>
-</div>
-</section>
-
 <footer>
-<strong>FLINZ 林</strong>
-<p>ANIME UNIVERSE</p>
-<p>© 2026 FLINZ - جميع الحقوق محفوظة</p>
+  <div class="logo">FLINZ <span>林</span></div>
+  <p>جميع الحقوق لأصحاب أعمال الأنمي وصورها.</p>
 </footer>
 
 <script>
-const API="https://graphql.anilist.co";
+const API = "https://graphql.anilist.co";
 
-const listQuery=`
-query($page:Int,$search:String,$genre:[String]){
- Page(page:$page,perPage:24){
-  pageInfo{hasNextPage}
-  media(
-   type:ANIME,
-   isAdult:false,
-   sort:POPULARITY_DESC,
-   search:$search,
-   genre_in:$genre
-  ){
-   id
-   title{romaji english native}
-   coverImage{large}
-   genres
-   averageScore
-   episodes
-   seasonYear
-  }
- }
-}`;
+let currentPage = 1;
+let currentSearch = "";
+let currentAnime = [];
+let searchTimer = null;
 
-const detailQuery=`
-query($id:Int){
- Media(id:$id,type:ANIME){
-  id
-  title{romaji english native}
-  coverImage{large}
-  bannerImage
-  description(asHtml:false)
-  genres
-  averageScore
-  episodes
-  seasonYear
-  status
-  format
-  trailer{id site thumbnail}
-  characters(sort:ROLE,perPage:25){
-   edges{
-    role
-    node{
-     name{full}
-     image{large}
+const animeQuery = `
+query ($page:Int,$perPage:Int,$search:String,$genre:String) {
+  Page(page:$page,perPage:$perPage) {
+    pageInfo { currentPage hasNextPage }
+    media(
+      type:ANIME,
+      sort:POPULARITY_DESC,
+      search:$search,
+      genre:$genre,
+      isAdult:false
+    ) {
+      id
+      title { romaji english native }
+      coverImage { large }
+      averageScore
+      episodes
+      seasonYear
+      genres
+      format
     }
-   }
   }
- }
 }`;
 
-let page=1;
-let hasNext=false;
-let timer=0;
-let activeRequest=0;
+const detailQuery = `
+query ($id:Int) {
+  Media(id:$id,type:ANIME) {
+    id
+    title { romaji english native }
+    coverImage { large }
+    bannerImage
+    description(asHtml:false)
+    genres
+    averageScore
+    episodes
+    seasonYear
+    status
+    format
+    characters(sort:ROLE,perPage:30) {
+      edges {
+        role
+        node {
+          name { full }
+          image { large }
+        }
+      }
+    }
+  }
+}`;
 
-const searchInput=document.getElementById("search");
-const genreInput=document.getElementById("genre");
-const grid=document.getElementById("animeGrid");
-const statusBox=document.getElementById("status");
-const prevButton=document.getElementById("prev");
-const nextButton=document.getElementById("next");
-const pageNumber=document.getElementById("pageNumber");
-const homePage=document.getElementById("homePage");
-const detailsPage=document.getElementById("detailsPage");
-const detailsContent=document.getElementById("detailsContent");
-
-function titleOf(anime){
-return anime.title.english||anime.title.romaji||anime.title.native||"بدون اسم";
-}
-
-function element(tag,className,text){
-const el=document.createElement(tag);
-if(className)el.className=className;
-if(text!==undefined)el.textContent=text;
-return el;
-}
-
-async function apiRequest(query,variables){
-const response=await fetch(API,{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"Accept":"application/json"
+/* ملخصات عربية أصلية ومختصرة للأعمال المشهورة */
+const storyLibrary = [
+{
+ keys:["naruto"],
+ title:"ناروتو",
+ intro:"تدور القصة حول ناروتو أوزوماكي، فتى يعيش في قرية النينجا ويحلم بأن يصبح الهوكاجي، وهو أعلى منصب في قريته. يواجه نظرة الناس القاسية، لكنه يواصل التدريب وبناء الصداقات وإثبات قدراته.",
+ chapters:[
+  ["البداية والحلم","يبدأ ناروتو رحلته وهو يحاول الحصول على اعتراف أهل قريته، ويتعرف على زملائه ومدربه ضمن الفريق السابع."],
+  ["التدريب والاختبارات","يدخل ناروتو وأصدقاؤه اختبارات ومهمات صعبة، ويتعلمون معنى التعاون وتحمل المسؤولية."],
+  ["الصداقات والصراعات","تتغير علاقات الشخصيات مع مرور الوقت، وتظهر تحديات تختبر قوة الصداقة والوفاء."],
+  ["النضج وتحقيق الهدف","يكبر ناروتو ويصبح أكثر خبرة، ويواصل السعي نحو حلمه مع فهم أعمق لمعنى القيادة والسلام."]
+ ]
 },
-body:JSON.stringify({query,variables})
-});
-if(!response.ok)throw new Error("Network error");
-const result=await response.json();
-if(result.errors)throw new Error("API error");
-return result.data;
+{
+ keys:["one piece"],
+ title:"ون بيس",
+ intro:"تتابع القصة مغامرات مونكي دي لوفي، الشاب الذي ينطلق إلى البحر بحثًا عن الكنز الأسطوري ون بيس، ويحلم بأن يصبح ملك القراصنة. وخلال رحلته يجمع طاقمًا من الأصدقاء ويزور جزرًا وعوالم مختلفة.",
+ chapters:[
+  ["بداية الرحلة","ينطلق لوفي في البحر ويبدأ تكوين طاقمه، ويقابل أشخاصًا لكل واحد منهم حلمه الخاص."],
+  ["تكوين الطاقم","تتوسع المغامرة مع انضمام رفاق جدد، ويواجه الطاقم خصومًا ومواقف تختبر ثقتهم ببعضهم."],
+  ["العوالم الجديدة","يكتشف الأصدقاء جزرًا وثقافات وأسرارًا مختلفة، وتصبح قراراتهم مرتبطة بمصير أشخاص كثيرين."],
+  ["البحث عن الكنز","تستمر الرحلة نحو الحلم الكبير، بينما تتكشف معلومات أكثر عن العالم والكنز الغامض."]
+ ]
+},
+{
+ keys:["death note"],
+ title:"مذكرة الموت",
+ intro:"تبدأ القصة عندما يعثر الطالب لايت ياغامي على دفتر غامض يمتلك قوة خارقة مرتبطة بالأسماء. يقوده اكتشافه إلى صراع فكري وأخلاقي حول العدالة والسلطة، وتبدأ مواجهة ذهنية مع المحقق المعروف باسم إل.",
+ chapters:[
+  ["اكتشاف الدفتر","يعثر لايت على الدفتر ويتعرف على قواعده، ثم يبدأ في التفكير في استخدام القوة التي حصل عليها."],
+  ["ظهور المحقق","تلفت الأحداث انتباه المحقق إل، وتبدأ مواجهة تعتمد على الذكاء والملاحظة والتخطيط."],
+  ["لعبة العقول","يحاول كل طرف فهم خطوات الآخر، وتزداد الأسئلة حول معنى العدالة وحدود القوة."],
+  ["نتائج الاختيارات","تُظهر القصة كيف يمكن للقرارات الكبيرة أن تغيّر حياة أصحابها ومن حولهم."]
+ ]
+},
+{
+ keys:["demon slayer","kimetsu no yaiba"],
+ title:"قاتل الشياطين",
+ intro:"تدور القصة حول تانجيرو كامادو، الذي تتغير حياته بعد تعرض أسرته لهجوم من الشياطين، وتتحول أخته نيزوكو إلى شيطان. ينطلق تانجيرو في رحلة للبحث عن علاج لها وحماية الآخرين من الخطر.",
+ chapters:[
+  ["بداية الرحلة","يقرر تانجيرو ألا يستسلم، ويبدأ التدريب لفهم عالم الشياطين وطرق مواجهتهم."],
+  ["طريق صائدي الشياطين","يدخل تانجيرو عالم صائدي الشياطين، ويتعرف على رفاق يساعدونه في مهماته."],
+  ["اختبارات القوة","تواجه المجموعة خصومًا أقوياء، وتتعلم أن الشجاعة وحدها لا تكفي دون الصبر والتعاون."],
+  ["الأمل والعائلة","تظل حماية نيزوكو والبحث عن حل لحالتها من أهم دوافع تانجيرو خلال رحلته."]
+ ]
+},
+{
+ keys:["attack on titan","shingeki no kyojin"],
+ title:"هجوم العمالقة",
+ intro:"تدور الأحداث في عالم يعيش فيه البشر خلف أسوار ضخمة خوفًا من عمالقة غامضين. تتبع القصة إيرين وأصدقاءه وهم يحاولون فهم الخطر المحيط بهم، ثم يكتشفون أن العالم أعقد مما تخيلوا.",
+ chapters:[
+  ["الحياة خلف الأسوار","يتعرف المشاهد على حياة البشر داخل الأسوار وعلى الخوف الذي يحيط بعالمهم."],
+  ["الانضمام إلى الجيش","يبدأ الأبطال التدريب والعمل مع القوات التي تحاول حماية الناس وكشف أسرار العمالقة."],
+  ["كشف الأسرار","تظهر معلومات تغير فهم الشخصيات للعالم، وتصبح الحقيقة أكثر تعقيدًا من مجرد مواجهة عدو."],
+  ["الصراع والاختيارات","تواجه الشخصيات قرارات صعبة تتعلق بالحرية والانتقام والسلام ومسؤولية حماية الآخرين."]
+ ]
+},
+{
+ keys:["jujutsu kaisen"],
+ title:"جوجوتسو كايسن",
+ intro:"تبدأ القصة مع يوجي إيتادوري، طالب يمتلك قوة بدنية كبيرة، يجد نفسه داخل عالم اللعنات بعد ارتباطه بجسم ملعون شديد الخطورة. ينضم إلى مدرسة متخصصة في مواجهة اللعنات ويتعلم كيف يستخدم قدراته.",
+ chapters:[
+  ["الحدث الذي غيّر الحياة","يدخل يوجي عالم السحر واللعنات بعد موقف غير متوقع، ويبدأ طريقًا جديدًا."],
+  ["مدرسة الجوجوتسو","يتعرف على زملائه ومعلميه ويتعلم أساسيات التعامل مع اللعنات."],
+  ["المهمات والمواجهات","يواجه الفريق أخطارًا متزايدة، وتظهر اختلافات الشخصيات في أساليب التفكير والقتال."],
+  ["ثمن القوة","تتناول القصة المسؤولية والصداقة والاختيارات الصعبة في عالم مليء بالمخاطر."]
+ ]
+},
+{
+ keys:["hunter x hunter"],
+ title:"القناص",
+ intro:"تتبع القصة غون فريكس، فتى يقرر أن يصبح صيادًا محترفًا حتى يتمكن من العثور على والده. وخلال رحلته يتعرف على أصدقاء جدد ويخوض اختبارات ومغامرات تكشف له جوانب مختلفة من العالم.",
+ chapters:[
+  ["اختبار الصيادين","يبدأ غون رحلته ويدخل اختبارًا صعبًا، وهناك يتعرف على أشخاص يصبحون مهمين في حياته."],
+  ["الصداقة والتدريب","تتطور مهارات غون وأصدقائه، ويتعلمون طرقًا جديدة لفهم قدراتهم."],
+  ["مغامرات وتحديات","تأخذ الرحلة الأبطال إلى أماكن مختلفة، وتضعهم أمام خصوم واختيارات معقدة."],
+  ["البحث عن الهدف","يستمر غون في البحث عن والده، بينما يكتشف أن الرحلة نفسها مليئة بالدروس."]
+ ]
+},
+{
+ keys:["dragon ball z"],
+ title:"دراغون بول زد",
+ intro:"تستمر مغامرات غوكو وأصدقائه في حماية الأرض ومواجهة خصوم يمتلكون قوى هائلة. تركز القصة على التدريب وتطوير القدرات والعمل الجماعي، وعلى معنى حماية من نحب.",
+ chapters:[
+  ["ظهور تهديدات جديدة","يواجه غوكو وأصدقاؤه أخطارًا تكشف عن اتساع العالم وقوة خصوم جدد."],
+  ["التدريب وتطوير القوة","يخوض الأبطال تدريبات شاقة حتى يستعدوا للتحديات القادمة."],
+  ["مواجهات مصيرية","تتوالى الصراعات التي تختبر شجاعة الأبطال وقدرتهم على التعاون."],
+  ["حماية الأرض","يواصل غوكو ورفاقه الدفاع عن عالمهم ومواجهة الأخطار التي تهدده."]
+ ]
+},
+{
+ keys:["my hero academia","boku no hero"],
+ title:"أكاديمية بطلي",
+ intro:"في عالم يمتلك فيه معظم الناس قدرات خاصة، يحلم إيزوكو ميدوريا بأن يصبح بطلًا رغم أنه وُلد دون قدرة. يحصل على فرصة للتعلم في أكاديمية للأبطال، ويبدأ رحلة مليئة بالتدريب والتحديات.",
+ chapters:[
+  ["الحلم الكبير","يحاول ميدوريا الوصول إلى حلمه رغم العقبات التي تقف أمامه."],
+  ["أكاديمية الأبطال","يدخل الأكاديمية ويتعرف على زملاء يمتلكون قدرات وشخصيات مختلفة."],
+  ["التدريب والاختبارات","يتعلم الطلاب معنى استخدام القوة بمسؤولية، ويخوضون اختبارات ومهمات متنوعة."],
+  ["معنى البطولة","تتوسع القصة لتناقش الشجاعة والتضحية والمسؤولية تجاه المجتمع."]
+ ]
+},
+{
+ keys:["bleach"],
+ title:"بليتش",
+ intro:"تدور القصة حول إيتشيغو كوروساكي، الذي تتغير حياته بعد لقائه بروكيا كوتشيكي، ويدخل عالم الأرواح ومواجهة الكائنات التي تهدد البشر.",
+ chapters:[
+  ["بداية عالم الأرواح","يتعرف إيتشيغو على مسؤولية جديدة لم يكن يتوقعها، ويبدأ فهم العالم الخفي."],
+  ["رفاق ومهمات","تظهر شخصيات جديدة وتتشابك العلاقات مع المهمات المختلفة."],
+  ["أسرار وصراعات","تتكشف أسرار حول عالم الأرواح، وتواجه الشخصيات اختبارات صعبة."],
+  ["النمو والمسؤولية","يتطور إيتشيغو ويصبح أكثر فهمًا للقوة والمسؤولية وحماية الآخرين."]
+ ]
 }
+];
 
-function makeCard(anime){
-const card=element("article","card");
-card.tabIndex=0;
-card.setAttribute("role","button");
-
-const image=document.createElement("img");
-image.className="cover";
-image.src=anime.coverImage.large;
-image.alt=titleOf(anime);
-image.loading="lazy";
-
-const content=element("div","card-content");
-content.appendChild(element("h3","",titleOf(anime)));
-content.appendChild(element("p","",
-"السنة: "+(anime.seasonYear||"غير محددة")+
-" • الحلقات: "+(anime.episodes||"غير محدد")));
-
-content.appendChild(element("p","",anime.genres.slice(0,3).join(" • ")));
-
-if(anime.averageScore){
-content.appendChild(element("span","score","⭐ "+anime.averageScore+"%"));
-}
-
-card.append(image,content);
-card.addEventListener("click",()=>openDetails(anime.id));
-card.addEventListener("keydown",event=>{
-if(event.key==="Enter"||event.key===" "){
-event.preventDefault();
-openDetails(anime.id);
-}
-});
-return card;
-}
-
-async function loadAnime(){
-const request=++activeRequest;
-statusBox.style.display="block";
-statusBox.textContent="جاري تحميل الأنمي...";
-grid.innerHTML="";
-prevButton.disabled=true;
-nextButton.disabled=true;
-
-const variables={
-page,
-search:searchInput.value.trim()||null,
-genre:genreInput.value?[genreInput.value]:null
+const arabicNames = {
+"naruto uzumaki":"ناروتو أوزوماكي",
+"sasuke uchiha":"ساسكي أوتشيها",
+"sakura haruno":"ساكورا هارونو",
+"kakashi hatake":"كاكاشي هاتاكي",
+"hinata hyuga":"هيناتا هيوغا",
+"itachi uchiha":"إيتاتشي أوتشيها",
+"madara uchiha":"مادارا أوتشيها",
+"obito uchiha":"أوبيتو أوتشيها",
+"gaara":"غارا",
+"minato namikaze":"ميناتو ناميكازي",
+"monkey d. luffy":"مونكي دي لوفي",
+"roronoa zoro":"رورونوا زورو",
+"nami":"نامي",
+"sanji":"سانجي",
+"tony tony chopper":"توني توني تشوبر",
+"nico robin":"نيكو روبين",
+"usopp":"أوسوب",
+"shanks":"شانكس",
+"light yagami":"لايت ياغامي",
+"l lawliet":"إل",
+"ryuk":"ريوك",
+"tanjiro kamado":"تانجيرو كامادو",
+"nezuko kamado":"نيزوكو كامادو",
+"zenitsu agatsuma":"زينيتسو أغاتسوما",
+"inosuke hashibira":"إينوسكي هاشيبيرا",
+"giyu tomioka":"غيو توميوكا",
+"eren yeager":"إيرين ييغر",
+"mikasa ackerman":"ميكاسا أكرمان",
+"armin arlert":"أرمين أرليرت",
+"levi ackerman":"ليفاي أكرمان",
+"reiner braun":"راينر براون",
+"yuji itadori":"يوجي إيتادوري",
+"megumi fushiguro":"ميغومي فوشيغورو",
+"nobara kugisaki":"نوبارا كوغيساكي",
+"satoru gojo":"ساتورو غوجو",
+"ryomen sukuna":"ريومن سوكونا",
+"gon freecss":"غون فريكس",
+"killua zoldyck":"كيلوا زولديك",
+"kurapika":"كورابيكا",
+"leorio paradinight":"ليوريو",
+"goku":"غوكو",
+"vegeta":"فيجيتا",
+"gohan":"غوهان",
+"piccolo":"بيكولو",
+"izuku midoriya":"إيزوكو ميدوريا",
+"katsuki bakugo":"كاتسوكي باكوغو",
+"shoto todoroki":"شوتو تودوروكي",
+"all might":"أول مايت",
+"ichigo kurosaki":"إيتشيغو كوروساكي",
+"rukia kuchiki":"روكيا كوتشيكي",
+"orihime inoue":"أوريهيمي إينوي",
+"renji abarai":"رينجي أباراي"
 };
 
-try{
-const data=await apiRequest(listQuery,variables);
-if(request!==activeRequest)return;
+function arabicCharacterName(name){
+  const clean = (name || "").trim();
+  const key = clean.toLowerCase();
+  if(arabicNames[key]) return arabicNames[key];
 
-const result=data.Page;
-hasNext=result.pageInfo.hasNextPage;
-
-if(!result.media.length){
-statusBox.textContent="لم يتم العثور على أنمي. جرّب بحثاً آخر.";
-}else{
-statusBox.style.display="none";
-result.media.forEach(anime=>grid.appendChild(makeCard(anime)));
+  /* تحويل تقريبي للأسماء غير الموجودة في القائمة */
+  const words = clean.split(/\s+/);
+  const map = {
+    a:"ا",b:"ب",c:"ك",d:"د",e:"ي",f:"ف",g:"ج",h:"ه",
+    i:"ي",j:"ج",k:"ك",l:"ل",m:"م",n:"ن",o:"و",
+    p:"ب",q:"ك",r:"ر",s:"س",t:"ت",u:"و",v:"ڤ",
+    w:"و",x:"كس",y:"ي",z:"ز"
+  };
+  return words.map(word=>{
+    let result="";
+    for(const letter of word.toLowerCase()){
+      result += map[letter] || "";
+    }
+    return result;
+  }).join(" ");
 }
 
-pageNumber.textContent="صفحة "+page;
-prevButton.disabled=page===1;
-nextButton.disabled=!hasNext;
+function findStory(anime){
+  const titles = [
+    anime.title.english || "",
+    anime.title.romaji || "",
+    anime.title.native || ""
+  ].join(" ").toLowerCase();
 
-}catch(error){
-if(request!==activeRequest)return;
-statusBox.textContent="تعذر تحميل الأنمي. تأكد من الإنترنت وحاول مرة أخرى.";
-}
-}
-
-function cleanDescription(value){
-return (value||"لا توجد قصة متاحة حالياً.")
-.replace(/<br\s*\/?>/gi,"\n")
-.replace(/<\/p>/gi,"\n\n")
-.replace(/<[^>]*>/g,"")
-.replace(/&nbsp;/g," ")
-.replace(/&amp;/g,"&")
-.replace(/&quot;/g,'"')
-.replace(/&#39;/g,"'")
-.replace(/&lt;/g,"<")
-.replace(/&gt;/g,">");
+  return storyLibrary.find(item =>
+    item.keys.some(key => titles.includes(key))
+  );
 }
 
-function showHome(){
-detailsPage.style.display="none";
-homePage.style.display="block";
-window.scrollTo(0,0);
+async function requestAniList(query,variables){
+  const response = await fetch(API,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({query,variables})
+  });
+  if(!response.ok) throw new Error("تعذر الاتصال بمصدر الأنمي");
+  const result = await response.json();
+  if(result.errors) throw new Error("حدث خطأ أثناء تحميل البيانات");
+  return result.data;
+}
+
+async function loadAnime(reset=false){
+  if(reset) currentPage=1;
+
+  const list = document.getElementById("animeList");
+  const loading = document.getElementById("loading");
+  list.innerHTML="";
+  loading.classList.remove("hidden");
+  loading.textContent="جاري تحميل الأنميات...";
+
+  const genre = document.getElementById("genreSelect").value;
+
+  try{
+    const data = await requestAniList(animeQuery,{
+      page:currentPage,
+      perPage:24,
+      search:currentSearch || null,
+      genre:genre || null
+    });
+
+    currentAnime = data.Page.media;
+    loading.classList.add("hidden");
+
+    if(!currentAnime.length){
+      list.innerHTML='<div class="empty">لم يتم العثور على أنميات.</div>';
+    }
+
+    currentAnime.forEach(anime=>{
+      const title = anime.title.english || anime.title.romaji || "أنمي";
+      const card = document.createElement("article");
+      card.className="anime-card";
+      card.innerHTML=`
+        <img src="${safeUrl(anime.coverImage?.large)}" alt="غلاف الأنمي" loading="lazy">
+        <div class="anime-info">
+          <h3>${escapeHTML(title)}</h3>
+          <p>${anime.seasonYear || "سنة غير محددة"} • ${anime.episodes || "؟"} حلقة</p>
+          <p class="score">★ ${anime.averageScore ? anime.averageScore+"%" : "غير متوفر"}</p>
+        </div>`;
+      card.onclick=()=>openDetails(anime.id);
+      list.appendChild(card);
+    });
+
+    document.getElementById("pageNumber").textContent="صفحة "+currentPage;
+    document.getElementById("prevBtn").disabled=currentPage===1;
+    document.getElementById("nextBtn").disabled=!data.Page.pageInfo.hasNextPage;
+
+  }catch(error){
+    loading.textContent="حصلت مشكلة في تحميل الأنميات. تأكد من الإنترنت وحاول مرة أخرى.";
+  }
+}
+
+function searchAnime(){
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{
+    currentSearch=document.getElementById("searchInput").value.trim();
+    loadAnime(true);
+  },500);
+}
+
+function changePage(direction){
+  currentPage+=direction;
+  loadAnime();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function openDetails(id){
-homePage.style.display="none";
-detailsPage.style.display="block";
-window.scrollTo(0,0);
+  document.getElementById("home").style.display="none";
+  document.getElementById("details").style.display="block";
+  const content=document.getElementById("detailContent");
+  content.innerHTML='<div class="loading">جاري تحميل تفاصيل الأنمي...</div>';
+  window.scrollTo({top:0,behavior:"smooth"});
 
-detailsContent.innerHTML='<div class="status">جاري تحميل القصة والشخصيات...</div>';
-
-try{
-const data=await apiRequest(detailQuery,{id});
-showDetails(data.Media);
-}catch(error){
-detailsContent.innerHTML="";
-detailsContent.appendChild(element("p","status","تعذر تحميل التفاصيل. حاول مرة أخرى."));
-}
-}
-
-function showDetails(anime){
-detailsContent.innerHTML="";
-
-if(anime.bannerImage){
-const banner=document.createElement("img");
-banner.className="details-banner";
-banner.src=anime.bannerImage;
-banner.alt="";
-detailsContent.appendChild(banner);
+  try{
+    const data=await requestAniList(detailQuery,{id});
+    const anime=data.Media;
+    renderDetails(anime);
+  }catch(error){
+    content.innerHTML='<div class="empty">تعذر تحميل التفاصيل. حاول مرة أخرى.</div>';
+  }
 }
 
-const top=element("div","detail-top");
-const poster=document.createElement("img");
-poster.className="detail-poster";
-poster.src=anime.coverImage.large;
-poster.alt=titleOf(anime);
+function renderDetails(anime){
+  const title=anime.title.english || anime.title.romaji || "أنمي";
+  const story=findStory(anime);
+  const cover=safeUrl(anime.coverImage?.large);
+  const banner=safeUrl(anime.bannerImage || anime.coverImage?.large);
+  const content=document.getElementById("detailContent");
 
-const info=element("div","detail-info");
-info.appendChild(element("h2","",titleOf(anime)));
-info.appendChild(element("p","","سنة الإصدار: "+(anime.seasonYear||"غير محددة")));
-info.appendChild(element("p","","عدد الحلقات: "+(anime.episodes||"غير محدد")));
-info.appendChild(element("p","","التقييم: "+(anime.averageScore?anime.averageScore+"%":"غير متوفر")));
-info.appendChild(element("p","","الحالة: "+(anime.status||"غير محددة")));
-info.appendChild(element("p","","التصنيف: "+(anime.genres||[]).join(" • ")));
-info.appendChild(element("p","","النوع: "+(anime.format||"غير محدد")));
+  const genres=(anime.genres || []).map(g=>
+    `<span class="tag">${escapeHTML(g)}</span>`
+  ).join("");
 
-top.append(poster,info);
-detailsContent.appendChild(top);
+  let storyHTML="";
 
-detailsContent.appendChild(element("h3","detail-heading","📖 قصة الأنمي"));
-detailsContent.appendChild(element("p","story",cleanDescription(anime.description)));
+  if(story){
+    storyHTML=`
+      <div class="detail-section">
+        <h2>قصة <span>${escapeHTML(story.title)}</span> بالعربي</h2>
+        <p class="story-intro">${escapeHTML(story.intro)}</p>
+        <div class="notice">تنبيه: الملخص التالي يعرض المراحل الرئيسية بصورة عامة، وقد يتضمن معلومات عن تطور القصة.</div>
+        ${story.chapters.map((chapter,index)=>`
+          <div class="story-chapter">
+            <img src="${cover}" alt="صورة توضيحية للأنمي" loading="lazy">
+            <div>
+              <h3>${index+1}. ${escapeHTML(chapter[0])}</h3>
+              <p>${escapeHTML(chapter[1])}</p>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+  }else{
+    storyHTML=`
+      <div class="detail-section">
+        <h2>قصة <span>الأنمي</span></h2>
+        <p>الملخص العربي الموسع لهذا الأنمي غير متوفر حاليًا.</p>
+        <div class="notice">هنضيف ملخصًا عربيًا عند توفر معلومات مناسبة عن العمل. لن نعرض قصة غير مؤكدة أو نخترع أحداثًا.</div>
+      </div>`;
+  }
 
-detailsContent.appendChild(element("h3","detail-heading","⭐ شخصيات الأنمي"));
+  const characters=(anime.characters?.edges || []).filter(edge=>edge.node?.name?.full);
 
-const characters=element("div","characters");
-const edges=anime.characters.edges||[];
+  const characterHTML=characters.length ? characters.map(edge=>{
+    const originalName=edge.node.name.full;
+    const name=arabicCharacterName(originalName);
+    return `
+      <div class="character">
+        <img src="${safeUrl(edge.node.image?.large)}" alt="صورة شخصية" loading="lazy">
+        <p>${escapeHTML(name)}<small>${escapeHTML(roleArabic(edge.role))}</small></p>
+      </div>`;
+  }).join("") : '<p>لا توجد صور شخصيات متاحة لهذا الأنمي.</p>';
 
-if(edges.length){
-edges.forEach(edge=>{
-const person=edge.node;
-const box=element("div","character");
-const img=document.createElement("img");
-img.src=person.image.large;
-img.alt=person.name.full;
-img.loading="lazy";
-box.appendChild(img);
-box.appendChild(element("strong","",person.name.full));
-box.appendChild(element("small","",edge.role||""));
-characters.appendChild(box);
-});
-}else{
-characters.appendChild(element("p","empty","لا توجد شخصيات متاحة حالياً."));
+  content.innerHTML=`
+    <div class="detail-hero">
+      <img class="banner" src="${banner}" alt="صورة الأنمي">
+      <div class="hero-content">
+        <img class="poster" src="${cover}" alt="غلاف الأنمي">
+        <div class="hero-text">
+          <h1>${escapeHTML(title)}</h1>
+          <p>السنة: ${anime.seasonYear || "غير محددة"}</p>
+          <p>عدد الحلقات: ${anime.episodes || "غير محدد"}</p>
+          <p>التقييم: ${anime.averageScore ? anime.averageScore+"%" : "غير متوفر"}</p>
+          <p>الحالة: ${statusArabic(anime.status)}</p>
+          <div class="tags">${genres}</div>
+        </div>
+      </div>
+    </div>
+
+    ${storyHTML}
+
+    <div class="detail-section">
+      <h2>شخصيات <span>الأنمي</span></h2>
+      <div class="characters">${characterHTML}</div>
+      <div class="notice">أسماء الشخصيات معروضة بالعربية، وقد تكون بعض الأسماء غير المشهورة مكتوبة بتهجئة عربية تقريبية.</div>
+    </div>
+  `;
 }
 
-detailsContent.appendChild(characters);
-
-detailsContent.appendChild(element("h3","detail-heading","🎬 إعلان وتريلر الأنمي"));
-
-const trailer=anime.trailer;
-
-if(trailer&&trailer.site==="youtube"&&trailer.id&&/^[a-zA-Z0-9_-]+$/.test(trailer.id)){
-const video=document.createElement("iframe");
-video.className="trailer";
-video.src="https://www.youtube-nocookie.com/embed/"+trailer.id;
-video.title="إعلان "+titleOf(anime);
-video.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-video.allowFullscreen=true;
-video.loading="lazy";
-detailsContent.appendChild(video);
-
-const link=document.createElement("a");
-link.className="trailer-link";
-link.href="https://www.youtube.com/watch?v="+encodeURIComponent(trailer.id);
-link.target="_blank";
-link.rel="noopener noreferrer";
-link.textContent="مشاهدة الإعلان على يوتيوب";
-detailsContent.appendChild(link);
-}else{
-detailsContent.appendChild(element("p","empty","لا يوجد تريلر متاح لهذا الأنمي في قاعدة البيانات حالياً."));
-}
+function roleArabic(role){
+  const roles={
+    MAIN:"شخصية رئيسية",
+    SUPPORTING:"شخصية مساعدة",
+    BACKGROUND:"شخصية جانبية"
+  };
+  return roles[role] || "شخصية";
 }
 
-document.getElementById("backButton").addEventListener("click",showHome);
-
-searchInput.addEventListener("input",()=>{
-clearTimeout(timer);
-timer=setTimeout(()=>{
-page=1;
-loadAnime();
-},600);
-});
-
-genreInput.addEventListener("change",()=>{
-page=1;
-loadAnime();
-});
-
-prevButton.addEventListener("click",()=>{
-if(page>1){
-page--;
-loadAnime();
-document.getElementById("anime").scrollIntoView();
+function statusArabic(status){
+  const values={
+    FINISHED:"مكتمل",
+    RELEASING:"مستمر",
+    NOT_YET_RELEASED:"لم يصدر بعد",
+    CANCELLED:"ملغي",
+    HIATUS:"متوقف مؤقتًا"
+  };
+  return values[status] || "غير معروف";
 }
-});
 
-nextButton.addEventListener("click",()=>{
-if(hasNext){
-page++;
-loadAnime();
-document.getElementById("anime").scrollIntoView();
+function safeUrl(url){
+  if(!url) return "";
+  try{
+    const parsed=new URL(url);
+    return ["https:","http:"].includes(parsed.protocol) ? parsed.href : "";
+  }catch(e){return ""}
 }
-});
 
-window.addEventListener("popstate",showHome);
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function showHome(){
+  document.getElementById("details").style.display="none";
+  document.getElementById("home").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
 loadAnime();
 </script>
-
 </body>
 </html>
