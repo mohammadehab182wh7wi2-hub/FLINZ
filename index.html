@@ -4,448 +4,513 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فلينز | عالم الأنمي</title>
+<title>FLINZ | عالم الأنمي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#090812;color:#fff;line-height:1.9}
-header{text-align:center;padding:28px 12px;background:linear-gradient(135deg,#180b2b,#42165c,#100b20);border-bottom:1px solid #75439a}
-.logo{font-size:34px;color:#e8baff;font-weight:bold}
-header p{color:#d6c1e6}
-nav{position:sticky;top:0;z-index:10;background:#120e1e;padding:12px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #382449}
-nav a{color:#e6c8fa;text-decoration:none}
-.container{max-width:1150px;margin:auto;padding:17px}
-h2{color:#e5b6ff;margin:20px 0 12px}
-input,select{background:#171326;color:#fff;border:1px solid #654184;border-radius:10px;padding:12px;font-size:15px;min-width:0}
-button{background:#9146bd;color:white;border:0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer}
-button:hover{background:#b05bdc}
-.search{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-.search input{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px}
-.card{background:#171323;border:1px solid #382448;border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#b75de7}
-.card img{width:100%;height:210px;object-fit:cover;display:block}
-.card h3{text-align:center;padding:8px;font-size:15px}
-.card p{text-align:center;color:#cbb2dc;font-size:12px;padding:0 5px 9px}
-#status{text-align:center;color:#d5b8e8;padding:20px}
-#details{display:none}
-.back{margin:10px 0 20px}
-.hero{display:flex;gap:18px;align-items:center;background:linear-gradient(130deg,#241333,#100d1a);padding:18px;border-radius:15px;flex-wrap:wrap}
-.hero img{width:145px;height:205px;object-fit:cover;border-radius:10px}
-.hero h1{color:#e9c2ff}
-.hero p{color:#d4c1e3}
-.story-intro{background:#20162d;padding:15px;border-radius:12px;margin:15px 0;color:#e6d6ef}
-.chapter{background:#151120;border:1px solid #3a294b;border-radius:14px;padding:15px;margin:18px 0}
-.chapter h2{margin:0 0 12px}
-.chapter-image{width:100%;max-height:330px;object-fit:cover;border-radius:11px;margin:8px 0 12px}
-.narrator{color:#eee;font-size:16px;white-space:pre-line}
-.dialogue{background:#241a32;border-right:4px solid #b96de2;border-radius:8px;padding:10px 13px;margin:12px 0}
-.dialogue b{color:#e6baff}
-.character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-.character{background:#21182d;border-radius:10px;overflow:hidden;text-align:center}
-.character img{width:100%;height:150px;object-fit:cover}
-.character p{padding:6px;font-size:13px}
-.notice{background:#291d37;padding:12px;border-radius:10px;color:#d8c4e8;margin:12px 0}
-#more{display:block;margin:25px auto}
-footer{text-align:center;padding:25px;color:#a995b8}
-@media(max-width:550px){.hero img{width:110px;height:160px}.chapter-image{max-height:230px}}
+body{font-family:Tahoma,Arial,sans-serif;background:#090914;color:white;line-height:1.9}
+header{background:#100d20;padding:15px 5%;border-bottom:1px solid #39275b;position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#c5a5ff}
+nav{display:flex;gap:15px}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#c5a5ff}
+.hero{text-align:center;padding:65px 15px;background:radial-gradient(ellipse at top,#54268a,#17102b 55%,#090914)}
+.hero h1{font-size:clamp(30px,6vw,50px)}
+.hero h1 span{color:#d0aaff}
+.hero p{color:#d0c8df;margin-top:10px}
+.container{width:91%;max-width:1250px;margin:35px auto}
+h2{color:#c5a5ff;margin-bottom:15px}
+.controls{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+input,select{background:#171426;color:white;border:1px solid #493366;padding:13px;border-radius:10px;font-size:15px}
+input{flex:1;min-width:180px}
+button{background:linear-gradient(120deg,#7138ce,#b13fd1);border:0;color:white;padding:11px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:17px}
+.card{background:#171426;border:1px solid #302444;border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#b58aff}
+.card img{width:100%;height:225px;object-fit:cover;display:block}
+.card h3{padding:8px 10px 2px;font-size:14px}
+.card p{padding:0 10px 10px;color:#b9b3ca;font-size:12px}
+.status{text-align:center;color:#c5a5ff;padding:20px}
+.pagination{display:flex;justify-content:center;align-items:center;gap:15px;margin:25px}
+.hidden{display:none!important}
+.back{margin-bottom:25px}
+.detail-head{display:grid;grid-template-columns:220px 1fr;gap:25px;align-items:start}
+.detail-cover{width:100%;border-radius:13px;max-height:340px;object-fit:cover}
+.detail-info h1{font-size:29px;margin-bottom:12px}
+.detail-info p{color:#d0c8df;margin:6px 0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{background:#302047;color:#e1ceff;padding:4px 11px;border-radius:20px;font-size:12px}
+.section{margin-top:35px}
+.story-intro{background:#171426;padding:18px;border:1px solid #392750;border-radius:12px;color:#ded6eb}
+.chapter{background:#171426;border:1px solid #34264e;border-radius:13px;padding:20px;margin:16px 0}
+.chapter h3{color:#d0aaff;font-size:19px;margin-bottom:10px}
+.chapter p{color:#e2ddeb;white-space:pre-line}
+.character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:13px}
+.character{background:#171426;border-radius:11px;overflow:hidden;text-align:center}
+.character img{width:100%;height:165px;object-fit:cover}
+.character p{padding:7px;font-size:13px}
+footer{text-align:center;padding:25px;color:#a9a0b9;border-top:1px solid #302444;margin-top:45px}
+@media(max-width:600px){
+.detail-head{grid-template-columns:1fr}
+.detail-cover{width:175px;height:245px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card img{height:205px}
+}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">林 | فلينز</div>
- <h1>عالم الأنمي</h1>
- <p>حكايات الأنمي والشخصيات والمغامرات باللغة العربية</p>
+ <div class="nav">
+  <div class="logo">🍃 FLINZ | 林</div>
+  <nav>
+   <a href="#" onclick="showHome()">الرئيسية</a>
+   <a href="#animeSection" onclick="showHome()">الأنميات</a>
+   <a href="#about">عن الموقع</a>
+  </nav>
+ </div>
 </header>
 
-<nav>
- <a href="#" onclick="showHome()">الرئيسية</a>
- <a href="#animeList" onclick="showHome()">الأنميات</a>
- <a href="#about">عن الموقع</a>
-</nav>
-
-<main class="container" id="home">
- <h2>اكتشف عالم الأنمي</h2>
- <div class="search">
-  <input id="search" placeholder="ابحث باسم الأنمي بالعربي...">
-  <select id="genre">
-   <option value="">كل التصنيفات</option>
-   <option value="Action">أكشن</option>
-   <option value="Adventure">مغامرات</option>
-   <option value="Comedy">كوميديا</option>
-   <option value="Drama">دراما</option>
-   <option value="Fantasy">خيال</option>
-   <option value="Horror">رعب</option>
-   <option value="Mystery">غموض</option>
-   <option value="Romance">رومانسي</option>
-   <option value="Sci-Fi">خيال علمي</option>
-   <option value="Sports">رياضة</option>
-  </select>
-  <button onclick="searchAnime()">بحث</button>
+<section id="home">
+ <div class="hero">
+  <h1>عالم <span>FLINZ</span> للأنمي</h1>
+  <p>اكتشف الأنميات وشخصياتها وأحداثها وأسرار عوالمها.</p>
  </div>
 
- <h2 id="animeList">قائمة الأنميات</h2>
- <div id="status">جاري تحميل الأنميات...</div>
- <div class="grid" id="animeGrid"></div>
- <button id="more" onclick="loadMore()">عرض المزيد</button>
-</main>
+ <main class="container" id="animeSection">
+  <h2>مكتبة الأنمي</h2>
+  <div class="controls">
+   <input id="search" type="search" placeholder="ابحث عن اسم الأنمي..." oninput="applyFilters()">
+   <select id="genre" onchange="applyFilters()">
+    <option value="">كل التصنيفات</option>
+    <option value="Action">أكشن</option>
+    <option value="Adventure">مغامرات</option>
+    <option value="Comedy">كوميدي</option>
+    <option value="Drama">دراما</option>
+    <option value="Fantasy">خيال</option>
+    <option value="Romance">رومانسي</option>
+    <option value="Mystery">غموض</option>
+    <option value="Supernatural">ما وراء الطبيعة</option>
+   </select>
+  </div>
+  <div id="animeGrid" class="grid"></div>
+  <div id="status" class="status">جاري تحميل الأنميات...</div>
+  <div class="pagination">
+   <button id="prev" onclick="changePage(-1)" disabled>السابق</button>
+   <span id="pageNumber">1</span>
+   <button id="next" onclick="changePage(1)">التالي</button>
+  </div>
+ </main>
 
-<section class="container" id="details">
- <button class="back" onclick="showHome()">← العودة إلى القائمة</button>
- <div id="detailContent"></div>
+ <section class="container" id="about">
+  <h2>عن FLINZ</h2>
+  <p style="color:#b9b3ca">موقع لمحبي الأنمي، للتعرف على الأعمال والشخصيات والقصص.</p>
+ </section>
 </section>
 
-<section class="container" id="about">
- <h2>عن فلينز</h2>
- <p>فلينز هو عالم لمحبي الأنمي، يجمع معلومات الأعمال والشخصيات والحكايات بأسلوب سردي باللغة العربية.</p>
+<section id="details" class="hidden">
+ <main class="container">
+  <button class="back" onclick="showHome()">← الرجوع إلى الأنميات</button>
+  <div id="detailContent"></div>
+ </main>
 </section>
 
-<footer>林 | فلينز • عالم الأنمي</footer>
+<footer>🍃 FLINZ | عالم الأنمي</footer>
 
 <script>
 const API="https://graphql.anilist.co";
-let page=1,loading=false,searchTerm="",genreTerm="";
-let animeList=[];
+let page=1;
+let allAnime=[];
+let filteredAnime=[];
+const pageSize=24;
 
 const animeNames={
-"naruto":"ناروتو",
-"naruto shippuden":"ناروتو شيبودن",
-"one piece":"ون بيس",
-"death note":"مذكرة الموت",
-"demon slayer":"قاتل الشياطين",
-"kimetsu no yaiba":"قاتل الشياطين",
-"attack on titan":"هجوم العمالقة",
-"shingeki no kyojin":"هجوم العمالقة",
-"jujutsu kaisen":"جوجوتسو كايسن",
-"hunter x hunter":"القناص",
-"my hero academia":"أكاديمية بطلي",
-"boku no hero academia":"أكاديمية بطلي",
-"dragon ball":"دراغون بول",
-"dragon ball z":"دراغون بول زد",
-"bleach":"بليتش",
-"tokyo ghoul":"طوكيو غول",
-"fullmetal alchemist":"الخيميائي المعدني الكامل",
-"spy x family":"عائلة الجواسيس",
-"solo leveling":"سولو ليفلينج",
-"black clover":"بلاك كلوفر",
-"chainsaw man":"رجل المنشار",
-"blue lock":"بلو لوك",
-"haikyuu":"هايكيو",
-"vinland saga":"ملحمة فينلاند",
-"mob psycho 100":"موب سايكو 100",
-"frieren":"فرييرن",
-"pokemon":"بوكيمون"
+ "naruto":"ناروتو",
+ "naruto shippuden":"ناروتو شيبودن",
+ "one piece":"ون بيس",
+ "death note":"مذكرة الموت",
+ "demon slayer":"قاتل الشياطين",
+ "kimetsu no yaiba":"قاتل الشياطين",
+ "attack on titan":"هجوم العمالقة",
+ "shingeki no kyojin":"هجوم العمالقة",
+ "jujutsu kaisen":"جوجوتسو كايسن",
+ "hunter x hunter":"القناص",
+ "my hero academia":"أكاديمية بطلي",
+ "dragon ball":"دراغون بول",
+ "dragon ball z":"دراغون بول زد",
+ "bleach":"بليتش",
+ "tokyo ghoul":"طوكيو غول",
+ "black clover":"بلاك كلوفر",
+ "spy x family":"سباي فاميلي",
+ "solo leveling":"سولو ليفلينج",
+ "blue lock":"بلو لوك",
+ "chainsaw man":"رجل المنشار"
 };
 
-const searchNames={
-"ناروتو":"Naruto",
-"ناروتو شيبودن":"Naruto Shippuden",
-"ون بيس":"One Piece",
-"مذكرة الموت":"Death Note",
-"قاتل الشياطين":"Demon Slayer",
-"هجوم العمالقة":"Attack on Titan",
-"جوجوتسو كايسن":"Jujutsu Kaisen",
-"القناص":"Hunter x Hunter",
-"أكاديمية بطلي":"My Hero Academia",
-"دراغون بول":"Dragon Ball",
-"بليتش":"Bleach",
-"طوكيو غول":"Tokyo Ghoul",
-"سولو ليفلينج":"Solo Leveling",
-"بلاك كلوفر":"Black Clover",
-"رجل المنشار":"Chainsaw Man",
-"بلو لوك":"Blue Lock",
-"هايكيو":"Haikyuu"
-};
+/* قصة ناروتو */
+const narutoStory=[
+{
+title:"الفصل الأول: الطفل الذي حمل سر القرية",
+text:`تبدأ حكاية ناروتو أوزوماكي في قرية كونوها، وهي واحدة من قرى النينجا الخمس الكبرى. قبل ولادته، تعرضت القرية لهجوم كارثي من الثعلب ذي الذيول التسعة، وهو وحش هائل يمتلك قوة تدميرية مرعبة.
 
-const characterNames={
-"Naruto Uzumaki":"ناروتو أوزوماكي",
-"Sasuke Uchiha":"ساسكي أوتشيها",
-"Sakura Haruno":"ساكورا هارونو",
-"Kakashi Hatake":"كاكاشي هاتاكي",
-"Monkey D. Luffy":"مونكي دي لوفي",
-"Roronoa Zoro":"رورونوا زورو",
-"Nami":"نامي",
-"Sanji":"سانجي",
-"Usopp":"أوسوب",
-"Tony Tony Chopper":"توني توني تشوبر",
-"Light Yagami":"لايت ياغامي",
-"L":"إل",
-"Misa Amane":"ميسا أماني",
-"Tanjiro Kamado":"تانجيرو كامادو",
-"Nezuko Kamado":"نيزوكو كامادو",
-"Zenitsu Agatsuma":"زينيتسو أغاتسوما",
-"Inosuke Hashibira":"إينوسكي هاشيبيرا",
-"Eren Yeager":"إيرين ييغر",
-"Mikasa Ackerman":"ميكاسا أكرمان",
-"Armin Arlert":"أرمين أرليرت",
-"Levi Ackerman":"ليفاي أكرمان",
-"Yuji Itadori":"يوجي إيتادوري",
-"Megumi Fushiguro":"ميغومي فوشيغورو",
-"Nobara Kugisaki":"نوبارا كوغيساكي",
-"Satoru Gojo":"ساتورو غوجو",
-"Gon Freecss":"غون فريكس",
-"Killua Zoldyck":"كيلوا زولديك",
-"Kurapika":"كورابيكا",
-"Leorio":"ليوريو",
-"Izuku Midoriya":"إيزوكو ميدوريا",
-"Katsuki Bakugo":"كاتسوكي باكوغو",
-"Shoto Todoroki":"شوتو تودوروكي",
-"All Might":"أول مايت"
-};
+وقف الهوكاجي الرابع ميناتو ناميكازي أمام الخطر، وقرر استخدام تقنية ختم لحبس الوحش داخل طفل حديث الولادة، هو ابنه ناروتو. دفع ميناتو وزوجته كوشينا حياتهما ثمنًا لحماية القرية، وبقي ناروتو يحمل داخل جسده قوة لا يعرف حقيقتها.
 
-const stories={
-"naruto":[
-{title:"بداية الحكاية: الطفل الذي حلم بالاعتراف",text:"في قرية الورق المخفية، عاش طفل اسمه ناروتو أوزوماكي. كان وحيدًا، وكان كثير من أهل القرية يبتعدون عنه دون أن يفهم السبب. حاول أن يلفت انتباههم بالمقالب والضحك، لكنه كان يخفي خلف ابتسامته رغبة كبيرة في أن يعترف به الجميع.\n\nكان يحلم بأن يصبح الهوكاجي، قائد القرية وحاميها. لم يكن الطريق سهلًا، لكنه لم يتوقف عن المحاولة.",dialogue:[["ناروتو","سأصبح الهوكاجي يومًا ما، وسأجعل الجميع يعترفون بي!"],["إيروكا","القوة وحدها لا تصنع النينجا، بل القلب والإصرار أيضًا."]]},
-{title:"الفريق السابع: بداية الصداقة",text:"بعد تخرجه من الأكاديمية، انضم ناروتو إلى فريق جديد مع ساسكي وساكورا، تحت قيادة المعلم كاكاشي. كان الثلاثة مختلفين تمامًا؛ ناروتو مندفع، وساسكي هادئ وغامض، وساكورا تحاول أن تثبت نفسها.\n\nلم يكن كاكاشي يريد منهم تنفيذ الأوامر فقط، بل أراد أن يفهموا معنى الثقة والعمل معًا.",dialogue:[["ناروتو","سأكون أقوى منكم جميعًا!"],["ساسكي","توقف عن الكلام وركز في التدريب."],["كاكاشي","الفريق الذي لا يثق أفراده ببعضهم لا يمكنه النجاح."]]},
-{title:"اختبار الشجاعة والمواجهة الأولى",text:"بدأ الفريق مهماته خارج القرية، وهناك اكتشف أفراده أن العالم أخطر بكثير مما تخيلوا. لم تعد التدريبات مجرد ألعاب، بل أصبحت اختبارات حقيقية للشجاعة والتعاون.\n\nواجهوا خصومًا أقوياء، وتعلم ناروتو أن حماية أصدقائه قد تكون أهم من الفوز بنفسه.",dialogue:[["ساكورا","علينا أن نبقى معًا!"],["ناروتو","لن أترك أي شخص من فريقي خلفي!"],["كاكاشي","الآن بدأتم تفهمون معنى الفريق."]]},
-{title:"ساسكي والماضي المؤلم",text:"كان ساسكي يحمل ألمًا كبيرًا بسبب ما حدث لعائلته، ولذلك أصبح هدفه الحصول على القوة. لم يكن يرى العالم بالطريقة التي يراه بها ناروتو، وكان يعتقد أن طريقه لا يمكن أن يسلكه أحد غيره.\n\nحاول ناروتو فهم صديقه، لكنه اكتشف أن الصداقة وحدها لن تجعل الطريق سهلًا.",dialogue:[["ناروتو","أنت صديقي، ولن أتوقف عن محاولة إعادتك!"],["ساسكي","لا تتدخل في طريقي يا ناروتو."]]},
-{title:"رحلة طويلة نحو الحلم",text:"تتوسع مغامرات ناروتو وتزداد التحديات، ويقابل أصدقاء وخصومًا يغيرون نظرته إلى العالم. ومع كل مواجهة يتعلم شيئًا جديدًا عن القوة والتضحية والوحدة.\n\nومع مرور الوقت، يصبح حلم الهوكاجي أكثر من مجرد رغبة في الشهرة؛ يصبح وعدًا بحماية من يحبهم.",dialogue:[["ناروتو","سأثبت أنني أستطيع تغيير هذا العالم!"],["كاكاشي","لا تنسَ أبدًا لماذا بدأت رحلتك."]]}
-],
-"one piece":[
-{title:"حلم ملك القراصنة",text:"في عالم واسع من البحار والجزر، يعيش فتى اسمه مونكي دي لوفي، يحمل حلمًا كبيرًا بأن يصبح ملك القراصنة. لا يريد أن يكون حاكمًا على الآخرين، بل يريد أن يعيش بحرية كاملة وأن يجد الكنز الأسطوري المعروف باسم ون بيس.\n\nيقرر لوفي الخروج إلى البحر، ويبدأ رحلة ستجمع حوله أشخاصًا يحمل كل منهم حلمًا مختلفًا.",dialogue:[["لوفي","سأصبح ملك القراصنة!"],["أحد البحارة","هذا حلم أكبر من أن يحققه شخص مثلك!"],["لوفي","سنرى ذلك عندما أصل إلى النهاية!"]]},
-{title:"تكوين الطاقم",text:"في طريقه، يلتقي لوفي بأشخاص يملكون مهارات وأحلامًا مختلفة. ينضم زورو، المبارز الذي يريد أن يصبح الأقوى، ونامي التي تحلم برسم خريطة العالم، ثم تتسع المجموعة مع ظهور رفاق جدد.\n\nتتحول السفينة إلى بيت يجمعهم، وتصبح أحلامهم سببًا يدفعهم إلى مواصلة الرحلة.",dialogue:[["زورو","لن أتراجع عن حلمي مهما حدث."],["نامي","لا تتوقع مني أن أقودكم مجانًا!"],["لوفي","طالما نحن معًا، سنصل!"]]},
-{title:"جزر جديدة وأصدقاء جدد",text:"تأخذهم الرحلة إلى جزر لا تشبه بعضها. في كل مكان يواجه الطاقم مشكلة مختلفة، وأحيانًا يجدون أنفسهم أمام أشخاص يحتاجون إلى المساعدة.\n\nيتعلم لوفي أن الحرية ليست مجرد السفر في البحر، بل أن يستطيع الناس اختيار حياتهم دون ظلم.",dialogue:[["لوفي","لا أحب رؤية الناس وهم يفقدون حريتهم."],["زورو","إذن علينا أن نكون مستعدين لما ينتظرنا."]]},
-{title:"أسرار العالم",text:"كلما تقدم الطاقم، اكتشف أن وراء البحار عالمًا مليئًا بالأسرار والتاريخ الغامض والقوى المتنافسة. لم تعد الرحلة مجرد البحث عن كنز، بل أصبحت مرتبطة بمصير أشخاص كثيرين وبأحداث أكبر من الطاقم نفسه.",dialogue:[["نامي","هناك أشياء كثيرة لا نعرفها عن هذا العالم."],["لوفي","سنكتشفها في رحلتنا!"]]}
-],
-"death note":[
-{title:"الدفتر الغامض",text:"كان لايت ياغامي طالبًا متفوقًا، لكنه شعر أن العالم مليء بالجريمة والفساد. في يوم من الأيام عثر على دفتر غريب، واكتشف أن له قدرة خارقة مرتبطة بعالم الشينيغامي.\n\nبدأ لايت يفكر في استخدام الدفتر لتغيير العالم وفق رؤيته الخاصة للعدالة.",dialogue:[["لايت","إذا كان بإمكاني تغيير العالم، فلن أقف مكتوف اليدين."],["ريوك","البشر دائمًا يثيرون فضولي."]]},
-{title:"ظهور المحقق إل",text:"بدأت السلطات تلاحظ سلسلة من الأحداث الغامضة، وظهر محقق شديد الذكاء يُعرف باسم إل. لم يكن يعرف هوية الشخص الذي يقف وراءها، لكنه بدأ يضيق دائرة البحث.\n\nتحولت القصة إلى مواجهة عقلية بين لايت وإل، حيث يحاول كل منهما فهم الآخر والتنبؤ بخطوته القادمة.",dialogue:[["إل","أعتقد أن الشخص الذي أبحث عنه قريب جدًا."],["لايت","من الواضح أن هذا المحقق لن يكون خصمًا سهلًا."]]},
-{title:"لعبة العقول",text:"كلما تقدم التحقيق، ازدادت الشكوك والتعقيدات. أصبح لايت مضطرًا إلى التفكير في كل كلمة وكل تصرف، بينما يحاول إل جمع الأدلة والوصول إلى الحقيقة.\n\nلم تعد المسألة مجرد دفتر غريب، بل أصبحت صراعًا حول السلطة والعدالة وحدود الإنسان.",dialogue:[["إل","الحقيقة لا تختفي إلى الأبد."],["لايت","لن أسمح لأحد بإفساد ما بدأته."]]},
-{title:"نتائج الاختيارات",text:"تتغير علاقات الشخصيات مع استمرار الصراع، وتظهر أطراف جديدة تؤثر في مجرى الأحداث. ومع كل قرار، يقترب الجميع من لحظة لا يمكن فيها التراجع بسهولة.\n\nتطرح الحكاية سؤالًا مهمًا: هل يستطيع شخص واحد أن يقرر مصير العالم دون أن يتحول إلى خطر؟",dialogue:[["لايت","أنا أعرف ما أراه صحيحًا."],["إل","ومن يحدد أن ما تراه صحيح هو العدالة؟"]]}
-],
-"demon slayer":[
-{title:"حياة تانجيرو",text:"في الجبال، عاش تانجيرو كامادو مع أسرته حياة بسيطة. كان يساعد عائلته ويهتم بإخوته، ويعرفه الناس بطيبته وقدرته على فهم مشاعر الآخرين.\n\nلكن حادثة مأساوية قلبت حياته، وأصبح عليه أن يبحث عن طريقة لإنقاذ أخته نيزوكو بعد تغير حالها.",dialogue:[["تانجيرو","لن أتخلى عن أختي، سأبحث عن حل مهما كان الطريق صعبًا."],["نيزوكو","تانجيرو..."]]},
-{title:"طريق صائدي الشياطين",text:"بدأ تانجيرو رحلة التدريب حتى يصبح قادرًا على مواجهة الشياطين. تعلم أن القوة تحتاج إلى صبر وانضباط، وأن حماية الآخرين تتطلب شجاعة كبيرة.\n\nكان يحمل معه ذكرى عائلته، ويواصل السير على أمل أن يجد علاجًا لأخته.",dialogue:[["تانجيرو","سأصبح أقوى حتى أستطيع حماية من أحب."],["معلمه","لا تعتمد على القوة وحدها، تعلم الصبر والتركيز."]]},
-{title:"رفاق الطريق",text:"خلال رحلته، التقى تانجيرو بزينيتسو وإينوسكي. كان زينيتسو كثير الخوف، بينما كان إينوسكي مندفعًا ويحب التحدي. ورغم اختلافهم، أصبحوا فريقًا يساند بعضه بعضًا.",dialogue:[["زينيتسو","لماذا نقع دائمًا في المشاكل؟!"],["إينوسكي","أريد مواجهة خصم أقوى!"],["تانجيرو","اهدآ، علينا أن نعمل معًا."]]},
-{title:"مواجهات تكشف الأسرار",text:"واجه الأصدقاء شياطين أقوياء، واكتشفوا أن لكل خصم ماضيًا مختلفًا. ومع كل مواجهة، فهم تانجيرو أكثر طبيعة العالم الذي يعيش فيه، وأهمية الرحمة حتى في أصعب اللحظات.",dialogue:[["تانجيرو","لن أسمح لك بإيذاء الأبرياء."],["إينوسكي","دع المواجهة لي!"],["زينيتسو","أنا خائف، لكنني لن أهرب من أصدقائي."]]}
-],
-"attack on titan":[
-{title:"الحياة خلف الأسوار",text:"عاش البشر داخل أسوار ضخمة اعتقدوا أنها تحميهم من العمالقة. وكان إيرين ييغر يحلم بالخروج ورؤية العالم الخارجي، بينما كانت ميكاسا وأرمين أقرب أصدقائه.\n\nلكن الهدوء لم يستمر، وظهرت أحداث غيرت حياة السكان إلى الأبد.",dialogue:[["إيرين","لا أريد أن أقضي حياتي محبوسًا خلف هذه الأسوار!"],["أرمين","هناك عالم كامل ينتظرنا في الخارج."],["ميكاسا","المهم أن نبقى معًا."]]},
-{title:"الانضمام إلى الجيش",text:"بعد الكارثة، قرر إيرين أن ينضم إلى الجيش لمواجهة العمالقة. وسارت ميكاسا وأرمين في طريق مليء بالخوف والتحديات.\n\nتعرفوا على رفاق جدد وتعلموا أن مواجهة الخطر تحتاج إلى تعاون وشجاعة.",dialogue:[["إيرين","سأقاتل حتى أعرف الحقيقة!"],["أرمين","علينا التفكير قبل أن نتحرك."],["ميكاسا","سأبقى بجانبكما."]]},
-{title:"أسئلة بلا إجابات",text:"مع استمرار الأحداث، بدأت تظهر أسرار حول العمالقة والأسوار. لم تعد المعركة مجرد محاولة للبقاء على قيد الحياة؛ بل أصبح على الأبطال معرفة تاريخ العالم وما الذي يخفيه.",dialogue:[["أرمين","هناك شيء لا نعرفه عن ماضينا."],["إيرين","إذن علينا أن نصل إلى الحقيقة مهما كانت."]]},
-{title:"معنى الحرية",text:"تتشابك المصالح والذكريات والقرارات الصعبة، ويجد الأصدقاء أنفسهم أمام اختيارات تؤثر في مصير الجميع. وتصبح الحرية سؤالًا أكبر من مجرد الخروج من الأسوار.",dialogue:[["ميكاسا","هل يمكن أن نجد طريقًا لا نخسر فيه كل شيء؟"],["أرمين","أتمنى أن يكون هناك طريق آخر."]]}
-],
-"jujutsu kaisen":[
-{title:"اللقاء مع عالم اللعنات",text:"كان يوجي إيتادوري طالبًا يتمتع بقوة جسدية كبيرة، لكنه لم يكن يعرف الكثير عن عالم اللعنات. تغيرت حياته عندما دخل في مواجهة مع خطر خارق، وأصبح مرتبطًا بقوة مرعبة.\n\nمن هنا بدأ طريقه داخل عالم سحرة الجوجوتسو.",dialogue:[["يوجي","إذا كانت لدي القدرة على إنقاذ الناس، فسأحاول."],["غوجو","إذن عليك أن تتعلم كيف تتحكم في قوتك."]]},
-{title:"مدرسة السحرة",text:"انضم يوجي إلى مدرسة متخصصة في مواجهة اللعنات، وهناك تعرف على ميغومي ونوبارا. لكل واحد منهم شخصية وطريقة مختلفة في القتال، لكنهم تعلموا العمل كفريق.",dialogue:[["نوبارا","لا تظن أنني سأعتمد عليك دائمًا."],["ميغومي","ركزوا في المهمة أولًا."],["يوجي","حسنًا، سننجح معًا!"]]},
-{title:"مواجهات خطيرة",text:"بدأ الطلاب يواجهون لعنات أكثر خطورة، واكتشفوا أن عالمهم مليء بأسرار وصراعات لا يعرفها الناس العاديون. أصبحت كل مهمة اختبارًا لقدرتهم على حماية الآخرين.",dialogue:[["يوجي","لن أسمح للعنات بإيذاء الناس."],["غوجو","تذكر أن الشجاعة تحتاج إلى عقل أيضًا."]]},
-{title:"أسرار القوة",text:"تتضح تدريجيًا طبيعة القوى التي تحكم عالم السحرة، وتظهر شخصيات لها أهداف معقدة. ومع تصاعد الخطر، يصبح على الأصدقاء فهم مسؤولياتهم وحدود قدراتهم.",dialogue:[["ميغومي","علينا أن نفكر في الخطوة القادمة."],["نوبارا","لن أسمح للخوف أن يوقفني."]]}
-],
-"hunter x hunter":[
-{title:"حلم غون",text:"كان غون فريكس يعيش في جزيرة هادئة، لكنه كان يحمل حلمًا كبيرًا: أن يصبح صيادًا مثل والده. أراد أن يفهم لماذا اختار والده هذا الطريق، وأن يكتشف العالم بنفسه.\n\nبدأ رحلته وترك وراءه حياته المعتادة.",dialogue:[["غون","سأصبح صيادًا وسأجد والدي!"],["أحد أصدقائه","هذا الطريق لن يكون سهلًا."]]},
-{title:"اختبار الصيادين",text:"دخل غون اختبارًا صعبًا، وهناك التقى بأشخاص أصبحوا مهمين في حياته، ومنهم كيلوا وكورابيكا وليوريو. لكل واحد منهم هدف خاص، لكن الطريق جمعهم.",dialogue:[["كيلوا","أنت شخص غريب فعلًا يا غون."],["غون","وأنت أيضًا! أعتقد أننا سنصبح أصدقاء."],["كورابيكا","لا تنسوا أن الاختبار جاد."]]},
-{title:"الصداقة والمغامرة",text:"تطورت علاقة غون وكيلوا مع مرور الوقت، وأصبح كل منهما يساعد الآخر في تجاوز التحديات. كما واصل كورابيكا وليوريو السير خلف أهدافهما الخاصة.",dialogue:[["غون","أنا أثق بك يا كيلوا."],["كيلوا","وأنا كذلك، لا تتصرف بتهور فقط!"]]},
-{title:"عالم النين",text:"اكتشف الأصدقاء أن عالم الصيادين أوسع وأكثر تعقيدًا مما تخيلوا. ظهرت قدرات جديدة وخصوم أقوياء، وأصبح عليهم التعلم والتطور باستمرار.",dialogue:[["غون","هناك أشياء كثيرة أريد اكتشافها."],["كيلوا","إذن لنواصل الرحلة معًا."]]}
-],
-"my hero academia":[
-{title:"حلم البطل",text:"في عالم يمتلك معظم الناس فيه قدرات خارقة، ولد إيزوكو ميدوريا دون قدرة خاصة. ورغم ذلك، لم يتخل عن حلمه بأن يصبح بطلًا يساعد الآخرين.\n\nكان يراقب الأبطال ويتعلم منهم، حتى جاءت فرصة غيرت حياته.",dialogue:[["ميدوريا","حتى لو لم أمتلك قوة، سأحاول أن أصبح بطلًا!"],["أول مايت","الشجاعة تبدأ عندما تقرر مساعدة شخص آخر."]]},
-{title:"أكاديمية الأبطال",text:"دخل ميدوريا أكاديمية متخصصة لتدريب الأبطال، وهناك التقى بزملاء يمتلك كل منهم قدرة مختلفة. بدأ التدريب وتعلم أن البطولة ليست مجرد قتال، بل مسؤولية تجاه المجتمع.",dialogue:[["باكوغو","لا أريد أن أكون في المركز الثاني!"],["ميدوريا","سأبذل كل جهدي لأتطور."],["تودوروكي","الأفعال أهم من الكلام."]]},
-{title:"الاختبارات والمواجهات",text:"واجه الطلاب اختبارات صعبة وأعداء يهددون المجتمع. ومع كل تجربة، اكتشف ميدوريا أن القوة وحدها لا تكفي، وأن عليه اتخاذ قرارات صحيحة حتى عندما يكون خائفًا.",dialogue:[["ميدوريا","لن أترك أحدًا يحتاج إلى المساعدة."],["أول مايت","هذا هو قلب البطل الحقيقي."]]},
-{title:"معنى البطولة",text:"تزداد التحديات وتظهر أسرار عن الأبطال والأشرار. ويتعلم الطلاب أن المجتمع يحتاج إلى أشخاص يتحملون المسؤولية، لا أشخاص يبحثون عن الشهرة فقط.",dialogue:[["ميدوريا","أريد أن أصبح بطلًا يمنح الناس الأمل."],["باكوغو","سأصل إلى القمة بطريقتي!"]]}
-]
-};
+كبر ناروتو دون والديه، ولم يكن يعرف لماذا يعامله سكان القرية بطريقة مختلفة. كان كثيرون يتجنبونه بسبب الوحش المختوم بداخله، بينما لم يفهم الطفل سبب هذه المعاملة.
 
-function normalize(s){return (s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+حاول ناروتو لفت الانتباه بالمقالب والمشاغبات، وكان يحلم بأن يصبح الهوكاجي، قائد القرية، حتى يعترف به الجميع ويحترموه.
+
+لم يكن حلمه مجرد رغبة في منصب، بل كان يبحث عن مكان يشعر فيه بأنه جزء من عائلة ومجتمع.`
+},
+{
+title:"الفصل الثاني: بداية فريق جديد",
+text:`بعد اجتياز امتحان الأكاديمية، أصبح ناروتو نينجا من الرتبة الأولى، وانضم إلى الفريق السابع تحت قيادة كاكاشي هاتاكي.
+
+كان الفريق يضم ناروتو وساسكي أوتشيها وساكورا هارونو. اختلف الثلاثة في شخصياتهم وأهدافهم؛ ناروتو كان يريد الاعتراف به، وساسكي كان يعيش من أجل الانتقام لعائلته، أما ساكورا فكانت تحاول إثبات نفسها والتقرب من ساسكي.
+
+لم يكن كاكاشي مدربًا عاديًا، فقد كان نينجا مشهورًا يمتلك خبرة كبيرة، ويخفي خلف هدوئه ماضيًا مليئًا بالخسارة.
+
+في البداية لم يكن الفريق متفاهمًا، لكن اختبار الأجراس الذي وضعه كاكاشي علّمهم أن التعاون أهم من العمل الفردي.
+
+بدأت المهمة الأولى خارج القرية، وهناك واجه الفريق خصومًا أقوى مما توقعوا. كانت هذه بداية انتقالهم من حياة التدريب إلى عالم المهمات الحقيقية، حيث يمكن للقرارات الخاطئة أن تغيّر حياة الجميع.`
+},
+{
+title:"الفصل الثالث: مهمة أرض الأمواج",
+text:`خرج الفريق السابع في مهمة لحماية رجل يُدعى تازونا، لكنه لم يكن قد كشف لهم كل تفاصيل الخطر الذي يواجهه.
+
+في أرض الأمواج، ظهر زابوزا موموتشي، النينجا المعروف بلقب شيطان الضباب المخفي. كان زابوزا مقاتلًا قويًا، ومعه فتى غامض يُدعى هاكو يمتلك قدرة خاصة على استخدام تقنيات الجليد.
+
+وجد ناروتو نفسه أمام خصم لا يستطيع هزيمته بالقوة وحدها. ومع تطور المواجهة، بدأ يفهم معنى حماية الآخرين، وأن النينجا ليس مجرد شخص ينفذ الأوامر.
+
+أما ساسكي، فقد ظهرت قدراته القتالية بشكل أكبر، وبدأت علاقته بناروتو تتغير من المنافسة إلى رابطة معقدة تجمع الصداقة والغيرة والرغبة في التفوق.
+
+انتهت المهمة بخسائر ومواقف تركت أثرًا عميقًا في الفريق. وكانت قصة زابوزا وهاكو من أول الدروس التي جعلت ناروتو يرى أن خلف كل خصم حكاية وظروفًا صنعت اختياراته.`
+},
+{
+title:"الفصل الرابع: امتحان التشونين وظهور الخطر",
+text:`عاد الفريق إلى كونوها، ثم شارك أعضاؤه في امتحان التشونين الذي يجمع نينجا من قرى مختلفة لاختبار قدراتهم.
+
+ظهر خلال الامتحان عدد كبير من الشخصيات، مثل روك لي ونيجي هيوغا وغاارا، وكل واحد منهم كان يحمل ماضيًا مختلفًا ونظرة خاصة إلى القوة.
+
+خلال الأحداث، ظهر أوروتشيمارو، أحد السانين الأسطوريين، وبدأ اهتمامه بساسكي يتضح. كان أوروتشيمارو يبحث عن جسد يمتلك قدرات مميزة، ورأى في ساسكي فرصة لتحقيق أهدافه.
+
+تعرض ساسكي لختم ملعون زاد من اضطرابه، بينما حاول ناروتو تطوير قدراته وإثبات أنه قادر على منافسة أقوى النينجا.
+
+لم يعد الامتحان مجرد اختبار، فقد تحول إلى بداية مؤامرة تستهدف كونوها، وبدأت القرية تقترب من مواجهة كبيرة ستغيّر مستقبلها.`
+},
+{
+title:"الفصل الخامس: سقوط الهوكاجي الثالث",
+text:`تحولت خطة أوروتشيمارو إلى هجوم على كونوها، ووجد الهوكاجي الثالث هيروزين ساروتوبي نفسه أمام تلميذه السابق.
+
+كان هيروزين يعرف أوروتشيمارو جيدًا، ولذلك كانت المواجهة بينهما تحمل جانبًا شخصيًا مؤلمًا، إلى جانب الخطر الذي يهدد القرية.
+
+انتهت المعركة بوفاة الهوكاجي الثالث، وترك رحيله فراغًا كبيرًا في قيادة كونوها.
+
+بعد ذلك بدأت رحلة البحث عن تسونادي، إحدى السانين الأسطوريين، لإقناعها بالعودة وتولي منصب الهوكاجي الخامس.
+
+في هذه الرحلة، تعرّف ناروتو أكثر على جيرايا، الذي أصبح مدربًا مهمًا له، وساعده على تطوير مهاراته.
+
+وافقت تسونادي في النهاية على العودة، وأصبحت الهوكاجي الخامسة. لكن الهدوء لم يستمر طويلًا، لأن ساسكي كان يشعر أن قوته لا تكفي لتحقيق هدفه، وأن ناروتو بدأ يتقدم عليه.`
+},
+{
+title:"الفصل السادس: رحيل ساسكي",
+text:`ازداد غضب ساسكي وشعوره بالضعف، خاصة بعدما شاهد تطور ناروتو وقدراته الجديدة.
+
+استغل أتباع أوروتشيمارو هذا الاضطراب، وعرضوا على ساسكي طريقًا يمنحه قوة أكبر. قرر ساسكي مغادرة كونوها والذهاب إلى أوروتشيمارو.
+
+رفض ناروتو قبول رحيل صديقه، فتم تشكيل فريق لاستعادته. انطلق شيكامارو وناروتو ورفاقهما في مطاردة خطيرة، وواجه كل منهم خصمًا قويًا في الطريق.
+
+وصل ناروتو أخيرًا إلى ساسكي عند وادي النهاية، وهناك وقعت مواجهة حاسمة بين الصديقين.
+
+حاول ناروتو إعادته إلى القرية، بينما أصر ساسكي على متابعة طريقه للحصول على القوة والانتقام من إيتاتشي.
+
+لم يتمكن ناروتو من إيقافه، وعاد إلى كونوها وهو يحمل وعدًا بأن يصبح أقوى، وأن يجد يومًا طريقة لإعادة ساسكي.`
+},
+{
+title:"الفصل السابع: بداية شيبودن وظهور الأكاتسوكي",
+text:`مرت سنوات من التدريب، وعاد ناروتو إلى كونوها بعد رحلة طويلة مع جيرايا. أصبح أكثر نضجًا وقوة، لكنه لم يتخلَّ عن هدفه في إعادة ساسكي.
+
+في الوقت نفسه، بدأت منظمة الأكاتسوكي التحرك لجمع وحوش الذيول الموجودة داخل الجينشوريكي، وهم الأشخاص الذين تحمل أجسادهم تلك الوحوش.
+
+كانت المنظمة تضم نينجا خطرين، ولكل واحد منهم ماضٍ ودوافع خاصة. وكان هدفهم مرتبطًا بخطة أكبر من مجرد جمع القوة.
+
+ظهر ديدارا وساسوري وغيرهما من أعضاء المنظمة، وبدأت قرى النينجا تدرك أن الخطر أصبح يهدد العالم كله.
+
+واجه ناروتو وأصدقاؤه عدة مهام، وبدأت حقيقة الأكاتسوكي تتكشف تدريجيًا.
+
+وخلال هذه الفترة، واصل ناروتو التدريب على تطوير تقنياته، بينما استمر ساسكي في طريقه الخاص بعيدًا عن كونوها.`
+},
+{
+title:"الفصل الثامن: خسائر جيرايا ومعركة الألم",
+text:`تعرض أصدقاء ناروتو لخسائر مؤلمة بسبب الأكاتسوكي. وكان من بين الأحداث المؤثرة مقتل أسوما ساروتوبي، معلم فريق شيكامارو.
+
+تأثر شيكامارو بشدة، لكنه استخدم ذكاءه وتخطيطه لمواجهة المسؤول عن مقتل معلمه، هيدان، بمساعدة ناروتو ورفاقه.
+
+لاحقًا قرر جيرايا التوجه إلى قرية المطر للتحقيق في هوية قائد الأكاتسوكي المعروف باسم باين.
+
+اكتشف جيرايا أسرارًا خطيرة، لكنه دخل في مواجهة شديدة الصعوبة انتهت بوفاته. ترك موته أثرًا كبيرًا في ناروتو، الذي اضطر إلى التعامل مع فقدان معلمه ومصدر إلهامه.
+
+بعد ذلك هاجم باين قرية كونوها، ودمّر أجزاء كبيرة منها بحثًا عن ناروتو.
+
+عاد ناروتو وواجه باين، واستخدم ما تعلمه من تدريباته لمواجهة قوته. وفي النهاية استطاع إيقافه، ثم تحدث معه عن معنى السلام والألم.
+
+بدأ سكان القرية ينظرون إلى ناروتو باعتباره بطلًا حقيقيًا، بعدما كان الطفل الذي تجنبوه في الماضي.`
+},
+{
+title:"الفصل التاسع: الحقيقة والحرب العالمية الرابعة",
+text:`تتغير الأحداث عندما تتكشف حقيقة إيتاتشي أوتشيها. فبعد أن ظن ساسكي طويلًا أن أخاه دمّر عائلته بدافع الشر، عرف أن وراء المأساة أسرارًا تتعلق بقيادة كونوها ومصير عشيرة الأوتشيها.
+
+أدت الحقيقة إلى تغيير نظرة ساسكي للعالم، وازداد غضبه تجاه القرية والنظام الذي سمح بحدوث المأساة.
+
+في الوقت نفسه، بدأ العالم يستعد للحرب العالمية الرابعة للنينجا، بعد ظهور تهديد توبي وخطته المتعلقة بعالم الأحلام.
+
+اتحدت القرى الكبرى لمواجهة الخطر، وشارك ناروتو في الحرب إلى جانب حلفائه.
+
+كُشفت هوية أوبيتو، وتطورت المواجهة مع مادارا أوتشيها، الذي كان يسعى إلى تنفيذ خطة التسوكيومي اللانهائية.
+
+خلال الحرب فقد النينجا الكثير من رفاقهم، وكان موت نيجي وهو يحمي ناروتو وهيناتا من أكثر اللحظات تأثيرًا.
+
+ومع تصاعد المعركة، حصل ناروتو وساسكي على قوى جديدة مرتبطة بحكيم المسارات الستة، وظهرت كاغويا باعتبارها خطرًا أكبر من التهديدات السابقة.`
+},
+{
+title:"الفصل العاشر: النهاية وحلم الهوكاجي",
+text:`تعاون ناروتو وساسكي مع حلفائهما لمواجهة كاغويا، ونجحوا في إيقافها وختمها، لتنتهي الحرب الكبرى بعد صراع طويل.
+
+لكن الخلاف بين ناروتو وساسكي لم ينتهِ. كان ساسكي يرى أن العالم يحتاج إلى تغيير جذري، بينما كان ناروتو يؤمن بإمكانية بناء السلام من خلال الروابط والتفاهم.
+
+التقى الاثنان مرة أخرى في وادي النهاية، المكان الذي شهد مواجهتهما السابقة. خاضا معركة حاسمة استخدما فيها أقصى ما لديهما من قوة.
+
+انتهت المواجهة بفقدان كل منهما ذراعًا، لكنهما أدركا أن استمرار الكراهية لن يحقق السلام الذي يبحثان عنه.
+
+تصالح الصديقان، وبدأ ساسكي طريقًا جديدًا للتكفير عن أخطائه وحماية العالم بطريقته.
+
+ومع مرور الوقت، تزوج ناروتو من هيناتا، وأصبح لديهما ابنان هما بوروتو وهيمواري. وتزوج ساسكي من ساكورا، وأنجبا ابنتهما سارادا.
+
+وفي النهاية تحقق حلم ناروتو القديم، وأصبح الهوكاجي السابع لقرية كونوها.
+
+الطفل الذي قضى سنوات يبحث عن اعتراف الآخرين أصبح قائدًا يحظى باحترام القرية، وأثبت أن الإصرار والروابط التي نبنيها مع الآخرين يمكن أن تغيّر مصير الإنسان.`
+}
+];
+
+function normalize(s){
+ return String(s||"").toLowerCase().trim();
+}
+
 function arabicTitle(a){
- let names=[a.title.english,a.title.romaji].filter(Boolean);
- for(let n of names){
-  let k=n.toLowerCase();
-  if(animeNames[k])return animeNames[k];
+ const names=[a.title.english,a.title.romaji,a.title.native].filter(Boolean);
+ for(const n of names){
+  if(animeNames[normalize(n)])return animeNames[normalize(n)];
  }
- return "أنمي جديد";
+ return a.title.english||a.title.romaji||a.title.native||"اسم غير متوفر";
 }
-function arabicCharacter(name){
- return characterNames[name] || "شخصية من الأنمي";
+
+function safeText(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function findStory(a){
- let names=[a.title.english,a.title.romaji].filter(Boolean).map(normalize);
- for(let key in stories){
-  if(names.some(n=>n.includes(normalize(key))))return stories[key];
- }
- return null;
+
+function isNaruto(a){
+ const names=[a.title.english,a.title.romaji,a.title.native].map(normalize);
+ return names.some(n=>n==="naruto"||n==="naruto shippuden");
 }
-async function api(query,variables){
- let r=await fetch(API,{
-  method:"POST",
-  headers:{"Content-Type":"application/json","Accept":"application/json"},
-  body:JSON.stringify({query,variables})
- });
- if(!r.ok)throw new Error("خطأ في الاتصال");
- let j=await r.json();
- if(j.errors)throw new Error("تعذر تحميل البيانات");
- return j.data;
-}
-const listQuery=`
-query($page:Int,$search:String,$genre:String){
- Page(page:$page,perPage:24){
-  media(type:ANIME,sort:POPULARITY_DESC,search:$search,genre:$genre,isAdult:false){
-   id
-   title{romaji english native}
-   coverImage{large}
-   averageScore
-   episodes
-   format
-   genres
+
+async function loadAnime(){
+ const query=`
+ query($page:Int,$perPage:Int){
+  Page(page:$page,perPage:$perPage){
+   media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){
+    id
+    title{english romaji native}
+    coverImage{large}
+    averageScore
+    episodes
+    format
+    genres
+    description(asHtml:false)
+   }
   }
  }
-}`;
-
-async function fetchList(){
- if(loading)return;
- loading=true;
+ `;
  document.getElementById("status").textContent="جاري تحميل الأنميات...";
  try{
-  const data=await api(listQuery,{
-   page,
-   search:searchTerm||null,
-   genre:genreTerm||null
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({query,variables:{page,perPage:pageSize}})
   });
-  let items=data.Page.media;
-  animeList=page===1?items:animeList.concat(items);
-  drawCards(items);
-  document.getElementById("status").textContent=animeList.length?"":"لم يتم العثور على نتائج.";
-  document.getElementById("more").style.display=items.length===24?"block":"none";
+  if(!response.ok)throw new Error("Network error");
+  const data=await response.json();
+  allAnime=data.data.Page.media;
+  applyFilters();
+  document.getElementById("pageNumber").textContent=page;
+  document.getElementById("prev").disabled=page===1;
+  document.getElementById("next").disabled=allAnime.length<pageSize;
  }catch(e){
-  document.getElementById("status").textContent="تعذر التحميل. تأكد من الإنترنت وحاول مرة أخرى.";
+  document.getElementById("status").textContent="تعذر تحميل الأنميات. تحقق من اتصال الإنترنت وحاول مرة أخرى.";
  }
- loading=false;
 }
-function drawCards(items){
- let grid=document.getElementById("animeGrid");
- if(page===1)grid.innerHTML="";
- items.forEach(a=>{
-  let card=document.createElement("div");
+
+function applyFilters(){
+ const search=normalize(document.getElementById("search").value);
+ const genre=document.getElementById("genre").value;
+ filteredAnime=allAnime.filter(a=>{
+  const names=[a.title.english,a.title.romaji,a.title.native,arabicTitle(a)].join(" ").toLowerCase();
+  return names.includes(search)&&(!genre||a.genres.includes(genre));
+ });
+ renderAnime();
+}
+
+function renderAnime(){
+ const grid=document.getElementById("animeGrid");
+ grid.innerHTML="";
+ if(!filteredAnime.length){
+  document.getElementById("status").textContent="لا توجد نتائج مطابقة.";
+  return;
+ }
+ document.getElementById("status").textContent="";
+ filteredAnime.forEach(a=>{
+  const card=document.createElement("article");
   card.className="card";
-  let title=arabicTitle(a);
-  card.innerHTML=`
-   <img src="${a.coverImage.large}" alt="${title}">
-   <h3>${title}</h3>
-   <p>${a.format==="TV"?"مسلسل":a.format==="MOVIE"?"فيلم":"أنمي"} • ${a.episodes||"عدد الحلقات غير معروف"}</p>`;
+  const img=document.createElement("img");
+  img.src=a.coverImage.large;
+  img.alt=arabicTitle(a);
+  img.loading="lazy";
+  const title=document.createElement("h3");
+  title.textContent=arabicTitle(a);
+  const score=document.createElement("p");
+  score.textContent="⭐ "+(a.averageScore||"غير متوفر")+" / 100";
+  card.append(img,title,score);
   card.onclick=()=>openAnime(a);
   grid.appendChild(card);
  });
 }
-function searchAnime(){
- let raw=document.getElementById("search").value.trim();
- searchTerm=searchNames[raw]||raw;
- genreTerm=document.getElementById("genre").value;
- page=1;animeList=[];
- fetchList();
+
+function changePage(amount){
+ page+=amount;
+ if(page<1)page=1;
+ document.getElementById("search").value="";
+ document.getElementById("genre").value="";
+ loadAnime();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function loadMore(){page++;fetchList()}
+
 function showHome(){
- document.getElementById("details").style.display="none";
- document.getElementById("home").style.display="block";
- document.getElementById("about").style.display="block";
- window.scrollTo(0,0);
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("details").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function openAnime(a){
- document.getElementById("home").style.display="none";
- document.getElementById("about").style.display="none";
- document.getElementById("details").style.display="block";
- window.scrollTo(0,0);
 
- let title=arabicTitle(a);
- let story=findStory(a);
- let content=`
- <div class="hero">
-  <img src="${a.coverImage.large}" alt="${title}">
-  <div>
-   <h1>${title}</h1>
-   <p>التقييم: ${a.averageScore? a.averageScore+" من 100":"غير متوفر"}</p>
-   <p>عدد الحلقات: ${a.episodes||"غير معروف"}</p>
-   <p>النوع: ${a.format==="TV"?"مسلسل":a.format==="MOVIE"?"فيلم":"أنمي"}</p>
-   <p>التصنيفات: ${(a.genres||[]).map(translateGenre).join("، ")}</p>
-  </div>
- </div>`;
-
- if(story){
-  content+=`
-  <div class="story-intro">
-   <h2>حكاية ${title}</h2>
-   <p>استعد لرحلة قصصية يحكيها الراوي، من بداية الحكاية إلى تطور الأحداث والمواجهات.</p>
-   <p>كل فصل يحتوي على سرد وحوار بين الشخصيات.</p>
-  </div>`;
-  story.forEach((chapter,i)=>{
-   content+=`
-   <article class="chapter">
-    <h2>الفصل ${arabicNumber(i+1)}: ${chapter.title}</h2>
-    <div class="narrator"><b>الراوي:</b>
-${chapter.text}</div>
-    <div class="dialogue">
-     ${chapter.dialogue.map(d=>`<p><b>${d[0]}:</b> ${d[1]}</p>`).join("")}
-    </div>
-   </article>`;
-  });
- }else{
-  content+=`
-  <div class="story-intro">
-   <h2>حكاية ${title}</h2>
-   <p>${a.description?stripHTML(a.description):"لا تتوفر حكاية عربية مخصصة لهذا الأنمي حتى الآن."}</p>
-   <p>سيتم إضافة فصول سردية وحوارات عربية لهذا العمل في تحديثات القصص القادمة.</p>
-  </div>`;
+function renderStory(a){
+ if(isNaruto(a)){
+  return `
+   <div class="story-intro">
+    <h2>قصة ناروتو من البداية إلى النهاية</h2>
+    <p>رحلة ناروتو أوزوماكي من طفولته في كونوها حتى تحقيق حلمه، مرتبة في عشرة فصول سردية.</p>
+   </div>
+   ${narutoStory.map((chapter,index)=>`
+    <article class="chapter">
+     <h3>${safeText(chapter.title)}</h3>
+     <p>${safeText(chapter.text)}</p>
+    </article>
+   `).join("")}
+  `;
  }
+ return `
+  <div class="story-intro">
+   <h2>قصة ${safeText(arabicTitle(a))}</h2>
+   <p>هذه صفحة مخصصة لقصة هذا الأنمي. لم نضف أحداثًا غير موثقة أو قصة من تأليفنا على أنها أحداث العمل الأصلي.</p>
+   <p>سيتم إضافة فصوله وأحداثه بترتيبها، مع التعريف بالشخصيات وماضيها وأهم التحولات والنهاية.</p>
+  </div>
+ `;
+}
 
- content+=`
- <h2>شخصيات ${title}</h2>
- <div class="notice">أسماء الشخصيات المعروفة تظهر بالعربية. بعض الأعمال الجديدة قد تحتاج إلى إضافة ترجمة أسمائها يدويًا.</div>
- <div id="characters" class="character-grid">جاري تحميل الشخصيات...</div>`;
+function openAnime(a){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("details").classList.remove("hidden");
 
- document.getElementById("detailContent").innerHTML=content;
+ document.getElementById("detailContent").innerHTML=`
+  <div class="detail-head">
+   <img class="detail-cover" src="${safeText(a.coverImage.large)}" alt="">
+   <div class="detail-info">
+    <h1>${safeText(arabicTitle(a))}</h1>
+    <p>الاسم الأصلي: ${safeText(a.title.romaji||a.title.native||"غير متوفر")}</p>
+    <p>التقييم: ⭐ ${a.averageScore||"غير متوفر"} / 100</p>
+    <p>عدد الحلقات: ${a.episodes||"غير محدد"}</p>
+    <p>النوع: ${safeText(a.format||"غير محدد")}</p>
+    <div class="tags">${a.genres.map(g=>`<span class="tag">${safeText(g)}</span>`).join("")}</div>
+   </div>
+  </div>
+
+  <div class="section">
+   <h2>نبذة عن الأنمي</h2>
+   <div class="story-intro">${safeText((a.description||"لا توجد نبذة متاحة.").replace(/<[^>]*>/g,""))}</div>
+  </div>
+
+  <div class="section">
+   <h2>القصة والأحداث</h2>
+   <div id="storyArea">${renderStory(a)}</div>
+  </div>
+
+  <div class="section">
+   <h2>شخصيات الأنمي</h2>
+   <div id="characters" class="character-grid">جاري تحميل الشخصيات...</div>
+  </div>
+ `;
  loadCharacters(a.id);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function translateGenre(g){
- const m={
- Action:"أكشن",Adventure:"مغامرات",Comedy:"كوميديا",Drama:"دراما",
- Fantasy:"خيال",Horror:"رعب",Mystery:"غموض",Romance:"رومانسي",
- "Sci-Fi":"خيال علمي",Sports:"رياضة",Supernatural:"خوارق",
- Thriller:"تشويق",Music:"موسيقى",SliceOfLife:"حياة يومية"
- };
- return m[g]||"أنواع أخرى";
-}
-function arabicNumber(n){
- const nums=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"];
- return nums[n-1]||String(n);
-}
-function stripHTML(s){
- let d=document.createElement("div");
- d.innerHTML=s;
- return d.textContent||d.innerText||"";
-}
+
 async function loadCharacters(id){
- const q=`
+ const query=`
  query($id:Int){
   Media(id:$id){
    characters(perPage:18,sort:ROLE){
-    nodes{
-     name{full}
-     image{large}
+    edges{
+     node{
+      name{full}
+      image{large}
+     }
     }
    }
   }
- }`;
+ }
+ `;
  try{
-  const data=await api(q,{id});
-  let chars=data.Media.characters.nodes;
-  let el=document.getElementById("characters");
-  if(!el)return;
-  el.innerHTML="";
-  chars.forEach(c=>{
-   let div=document.createElement("div");
-   div.className="character";
-   div.innerHTML=`
-    <img src="${c.image.large}" alt="">
-    <p>${arabicCharacter(c.name.full)}</p>`;
-   el.appendChild(div);
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({query,variables:{id}})
   });
-  if(!chars.length)el.textContent="لا توجد شخصيات متاحة.";
+  const data=await response.json();
+  const list=data.data.Media.characters.edges;
+  const box=document.getElementById("characters");
+  if(!box)return;
+  box.innerHTML="";
+  if(!list.length){
+   box.textContent="لا توجد شخصيات متاحة.";
+   return;
+  }
+  list.forEach(item=>{
+   const ch=item.node;
+   const card=document.createElement("div");
+   card.className="character";
+   const img=document.createElement("img");
+   img.src=ch.image.large;
+   img.alt=ch.name.full;
+   img.loading="lazy";
+   const name=document.createElement("p");
+   name.textContent=ch.name.full;
+   card.append(img,name);
+   box.appendChild(card);
+  });
  }catch(e){
-  let el=document.getElementById("characters");
-  if(el)el.textContent="تعذر تحميل الشخصيات حاليًا.";
+  const box=document.getElementById("characters");
+  if(box)box.textContent="تعذر تحميل الشخصيات.";
  }
 }
 
-fetchList();
+loadAnime();
 </script>
 </body>
 </html>
