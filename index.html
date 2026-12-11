@@ -46,52 +46,21 @@ select{min-width:155px}
 .info{background:#211832;border:1px solid #493263;padding:11px;border-radius:9px}
 .info strong{display:block;color:#c99aff;font-size:13px}
 .info span{font-size:14px}
-
-/* تصميم صور الشخصيات */
-.characters-grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:15px;
- margin-top:15px;
-}
-.character{
- background:#211832;
- border:1px solid #493263;
- border-radius:12px;
- overflow:hidden;
- text-align:center;
- transition:.2s;
-}
-.character:hover{
- transform:translateY(-4px);
- border-color:#bd80ff;
-}
-.character img{
- width:100%;
- height:190px;
- object-fit:cover;
- display:block;
- background:#211832;
-}
+.characters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px;margin-top:15px}
+.character{background:#211832;border:1px solid #493263;border-radius:12px;overflow:hidden;text-align:center;transition:.2s}
+.character:hover{transform:translateY(-4px);border-color:#bd80ff}
+.character img{width:100%;height:190px;object-fit:cover;display:block;background:#211832}
 .character-info{padding:10px}
-.character strong{
- color:var(--light);
- display:block;
- font-size:15px;
- margin-bottom:5px;
-}
-.character p{
- color:#ddd4e7;
- font-size:12px;
- line-height:1.7;
- margin:0;
-}
+.character strong{color:var(--light);display:block;font-size:15px;margin-bottom:5px}
+.character p{color:#ddd4e7;font-size:12px;line-height:1.7;margin:0}
 .story-text{color:#ded6e8;font-size:15px}
 .story-text p{margin:14px 0}
 .empty{text-align:center;color:#b9a6cc;padding:35px;background:var(--panel);border-radius:12px;grid-column:1/-1}
 footer{text-align:center;background:#111020;color:#aaa;padding:25px;margin-top:40px}
 .hidden{display:none!important}
 .count{color:#bba3d4;font-size:13px;margin:10px 0}
+.visit-counter{margin-top:15px}
+.visit-counter img{max-width:100%;height:auto}
 @media(max-width:600px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .card img{height:205px}
@@ -157,6 +126,13 @@ footer{text-align:center;background:#111020;color:#aaa;padding:25px;margin-top:4
 <footer>
  <p>🍃 FLINZ | عالم الأنمي</p>
  <p>جميع الحقوق لأصحاب الأعمال الأصلية.</p>
+ <div class="visit-counter">
+  <a href="https://hits.sh/mohammadehab182wh7wi2-hub.github.io/FLINZ/" target="_blank" rel="noopener">
+   <img
+    src="https://hits.sh/mohammadehab182wh7wi2-hub.github.io/FLINZ.svg?style=for-the-badge&label=VISITS&color=a65cff"
+    alt="عدد زيارات موقع FLINZ">
+  </a>
+ </div>
 </footer>
 
 <script>
@@ -484,110 +460,94 @@ const characterAliases={
 "إيتاتشي أوتشيها":"Itachi Uchiha",
 "جيرايا":"Jiraiya Naruto",
 "هيناتا هيوجا":"Hinata Hyuga",
-
 "مونكي دي لوفي":"Monkey D Luffy",
 "رورونوا زورو":"Roronoa Zoro",
 "نامي":"Nami One Piece",
 "أوسوب":"Usopp One Piece",
 "سانجي":"Sanji One Piece",
 "نيكو روبين":"Nico Robin",
-
 "إيرين ييغر":"Eren Yeager",
 "ميكاسا أكرمان":"Mikasa Ackerman",
 "أرمين أرليرت":"Armin Arlert",
 "ليفاي أكرمان":"Levi Ackerman",
 "هانجي زوي":"Hange Zoe",
 "راينر براون":"Reiner Braun",
-
 "تانجيرو كامادو":"Tanjiro Kamado",
 "نيزوكو كامادو":"Nezuko Kamado",
 "زينيتسو أغاتسوما":"Zenitsu Agatsuma",
 "إينوسكي هاشيبيرا":"Inosuke Hashibira",
 "غيو توميوكا":"Giyu Tomioka",
 "موزان كيبوتسوجي":"Muzan Kibutsuji",
-
 "يوجي إيتادوري":"Yuji Itadori",
 "ميغومي فوشيغورو":"Megumi Fushiguro",
 "نوبارا كوغيساكي":"Nobara Kugisaki",
 "ساتورو غوجو":"Satoru Gojo",
 "ريومن سوكونا":"Ryomen Sukuna",
 "يوتا أوكوتسو":"Yuta Okkotsu",
-
 "غون فريكس":"Gon Freecss",
 "كيلوا زولديك":"Killua Zoldyck",
 "كورابيكا":"Kurapika",
 "ليوريو":"Leorio",
 "هيسوكا":"Hisoka",
 "جينغ فريكس":"Ging Freecss",
-
 "لايت ياغامي":"Light Yagami",
 "إل":"L Lawliet",
 "ريوك":"Ryuk Death Note",
 "ميسا أماني":"Misa Amane",
 "نير":"Near Death Note",
 "ريم":"Rem Death Note",
-
 "سون غوكو":"Son Goku",
 "فيجيتا":"Vegeta",
 "بولما":"Bulma",
 "بيكولو":"Piccolo",
 "غوهان":"Son Gohan",
 "فريزا":"Frieza",
-
 "إيتشيغو كوروساكي":"Ichigo Kurosaki",
 "روكيا كوتشيكي":"Rukia Kuchiki",
 "أوريهيمي إينوي":"Orihime Inoue",
 "إيشيدا أوريو":"Uryu Ishida",
 "رينجي أباراي":"Renji Abarai",
 "سوسكي آيزن":"Sosuke Aizen",
-
 "سايتاما":"Saitama",
 "جينوس":"Genos One Punch Man",
 "كينغ":"King One Punch Man",
 "تاتسوماكي":"Tatsumaki",
 "بانغ":"Bang Silver Fang",
 "غارو":"Garou One Punch Man",
-
 "إدوارد إلريك":"Edward Elric",
 "ألفونس إلريك":"Alphonse Elric",
 "وينري روكبيل":"Winry Rockbell",
 "روي موستانغ":"Roy Mustang",
 "هويمنهايم":"Van Hohenheim",
 "المنشئ":"Father Fullmetal Alchemist",
-
 "كين كانيكي":"Ken Kaneki",
 "توكا كيريشيما":"Touka Kirishima",
 "هيدي":"Hideyoshi Nagachika",
 "يوشيمورا":"Yoshimura Tokyo Ghoul",
 "ريزي كاميشيرو":"Rize Kamishiro",
 "كوتارو آمون":"Koutarou Amon",
-
 "بوروتو أوزوماكي":"Boruto Uzumaki",
 "سارادا أوتشيها":"Sarada Uchiha",
 "ميتسكي":"Mitsuki Boruto",
 "كاواكي":"Kawaki Boruto",
-
 "سونغ جين وو":"Sung Jinwoo",
 "تشا هاي إن":"Cha Hae-In",
 "يو جين هو":"Yoo Jinho",
 "إيجريس":"Igris Solo Leveling",
 "بيرو":"Beru Solo Leveling",
 "أشبورن":"Ashborn Solo Leveling",
-
 "إيزوكو ميدوريا":"Izuku Midoriya",
 "كاتسوكي باكوغو":"Katsuki Bakugo",
 "شوتو تودوروكي":"Shoto Todoroki",
 "أول مايت":"All Might",
 "أول فور ون":"All For One",
 "تومورا شيغاراكي":"Tomura Shigaraki",
-
 "أستا":"Asta Black Clover",
 "يونو":"Yuno Black Clover",
 "يامي سوكيهيرو":"Yami Sukehiro",
 "نويل سيلفا":"Noelle Silva",
 "ليبي":"Liebe Black Clover",
 "شارلوت":"Charlotte Roselei",
-
 "دينجي":"Denji Chainsaw Man",
 "بوتشيتا":"Pochita",
 "ماكيما":"Makima",
@@ -650,7 +610,6 @@ async function getAnimeImage(anime){
  return pendingImages[anime.id];
 }
 
-/* جلب صورة الشخصية من قاعدة بيانات الأنمي */
 async function getCharacterImage(arabicName){
  const englishName=characterAliases[arabicName];
 
